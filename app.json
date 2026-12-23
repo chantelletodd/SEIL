@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Séil",
+    "slug": "seil",
+    "version": "0.1.0",
+    "scheme": "seil",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#17131F",
+    "platforms": ["web", "ios", "android"],
+    "web": { "output": "static", "bundler": "metro" },
+    "plugins": ["expo-router", "expo-font"],
+    "experiments": { "typedRoutes": true, "reactCompiler": true }
+  }
+}

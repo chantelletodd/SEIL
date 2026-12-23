@@ -1,0 +1,27 @@
+import { CormorantGaramond_600SemiBold } from '@expo-google-fonts/cormorant-garamond/600SemiBold';
+import { NunitoSans_400Regular } from '@expo-google-fonts/nunito-sans/400Regular';
+import { NunitoSans_600SemiBold } from '@expo-google-fonts/nunito-sans/600SemiBold';
+import { NunitoSans_700Bold } from '@expo-google-fonts/nunito-sans/700Bold';
+import { useFonts } from 'expo-font';
+import { Slot } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+export default function RootLayout() {
+  const [loaded, error] = useFonts({
+    CormorantGaramond_600SemiBold,
+    NunitoSans_400Regular,
+    NunitoSans_600SemiBold,
+    NunitoSans_700Bold,
+  });
+
+  // If a font fails, carry on with the system font.
+  if (!loaded && !error) return null;
+
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="light" />
+      <Slot />
+    </SafeAreaProvider>
+  );
+}
