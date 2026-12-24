@@ -95,7 +95,7 @@ Testers get the link in week 9; public launch at the end of March. No app store 
 - [x] Week 2, from 11 Jan: crystal component, content file, database. Publish a first link and check saving works on your iPhone.
 - [x] Week 3, from 18 Jan: altar with shelf, stones guide, choosing focus. Done when focus survives a restart.
 - [x] Week 4, from 25 Jan: welcome cards and crystal screen with reflect prompt.
-- [ ] Week 5, from 1 Feb: One thing for habits, confirmation and undo.
+- [x] Week 5, from 1 Feb: One thing for habits, confirmation and undo.
 - [ ] Week 6, from 8 Feb: goals, limit of three, feelings, your own habits and goals.
 - [ ] Week 7, from 15 Feb: journal saving, passcode for private entries, export.
 - [ ] Week 8, from 22 Feb: progress screens, two-week check-in, delete all data. Recruit 10 to 15 testers.

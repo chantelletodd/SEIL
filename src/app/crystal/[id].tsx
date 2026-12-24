@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Crystal } from '@/components/Crystal';
+import { HabitList } from '@/components/HabitList';
 import { PearlCard } from '@/components/PearlCard';
 import { Screen } from '@/components/Screen';
 import { Body, Heading } from '@/components/Text';
@@ -65,6 +66,10 @@ function CrystalScreen({ crystal }: { crystal: CrystalContent }) {
           style={styles.input}
         />
         <Body style={styles.note}>Your words aren’t saved yet. They go when you close Séil.</Body>
+      </PearlCard>
+      <View style={styles.gap} />
+      <PearlCard>
+        <HabitList crystal={crystal} />
         <Button look="dark" label="Done for now" onPress={leave} style={styles.done} />
       </PearlCard>
     </Screen>
@@ -106,5 +111,6 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   note: { fontSize: 13, lineHeight: 19, textAlign: 'center', color: colors.textOnLightMuted },
+  gap: { height: spacing.md },
   done: { minHeight: 52 },
 });

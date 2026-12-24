@@ -43,6 +43,9 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - Only one tab can use the database. `DatabaseNotice` handles the second one.
 - Journal words are not saved until week 7. Until then `DraftsProvider` holds them in memory, and the screen says so.
 - Read and change the focus crystals through `useFocus()`, never straight from the database.
+- Read and tick off habits through `useHabits()` in the same way.
+- A day runs from 4am to 4am on the phone's clock. Use `src/state/day.ts`, never midnight.
+- Wrap buttons that swap for another button, or that undo on a second tap, in `useTapGuard()`.
 
 ## Design
 - Dark plum background, pearl for large cards, cream for main buttons and tap targets.

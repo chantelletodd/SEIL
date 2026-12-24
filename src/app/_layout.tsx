@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DatabaseNotice } from '@/components/DatabaseNotice';
 import { DatabaseProvider } from '@/db/DatabaseProvider';
 import { FocusProvider } from '@/db/FocusProvider';
+import { HabitsProvider } from '@/db/HabitsProvider';
 import { WelcomeProvider } from '@/db/WelcomeProvider';
 import { DraftsProvider } from '@/state/DraftsProvider';
 
@@ -31,9 +32,11 @@ export default function RootLayout() {
         <DatabaseNotice>
           <FocusProvider>
             <WelcomeProvider>
-              <DraftsProvider>
-                <Slot />
-              </DraftsProvider>
+              <HabitsProvider>
+                <DraftsProvider>
+                  <Slot />
+                </DraftsProvider>
+              </HabitsProvider>
             </WelcomeProvider>
           </FocusProvider>
         </DatabaseNotice>

@@ -9,7 +9,7 @@ export function memoryDb() {
     execAsync: async (sql: string) => raw.exec(sql),
     runAsync: async (sql: string, params: SQLInputValue[] = []) => raw.prepare(sql).run(...params),
     getFirstAsync: async (sql: string) => raw.prepare(sql).get() ?? null,
-    getAllAsync: async (sql: string) => raw.prepare(sql).all(),
+    getAllAsync: async (sql: string, params: SQLInputValue[] = []) => raw.prepare(sql).all(...params),
     withTransactionAsync: async (work: () => Promise<void>) => {
       raw.exec('BEGIN');
       try {

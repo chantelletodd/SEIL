@@ -13,6 +13,7 @@ export const colors = {
   textMuted: '#B9AFC4',
   textOnLight: '#2A2233',
   textOnLightMuted: '#5C5064',
+  onDark: '#FFFFFF', // on dark buttons and coloured ticks
   outline: '#766C8E',
 
   // Taken from the mockups; not in the plan's list.
