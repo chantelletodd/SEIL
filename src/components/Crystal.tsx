@@ -12,6 +12,8 @@ type CrystalProps = {
   glow?: number;
   /** How many groups of sparkles to show as a crystal grows. Never show the count as a number. */
   sparkles?: 0 | 1 | 2 | 3;
+  /** Colour of a small smiling face. Takes the place of the flecks. */
+  face?: string;
 };
 
 const SPARKLES = [
@@ -21,7 +23,7 @@ const SPARKLES = [
 ];
 
 /** A decorative stone. Screen readers skip it, so always put its name in nearby text or a label. */
-export function Crystal({ color, fleck, size, glow = 0, sparkles = 0 }: CrystalProps) {
+export function Crystal({ color, fleck, size, glow = 0, sparkles = 0, face }: CrystalProps) {
   const id = `crystal${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const scale = size / 80;
 
@@ -46,7 +48,14 @@ export function Crystal({ color, fleck, size, glow = 0, sparkles = 0 }: CrystalP
       <Polygon points="30,2 54,22 30,30 6,22" fill="#FFFFFF" opacity={0.34} />
       <Polygon points="6,22 30,30 30,78 10,66" fill="#000000" opacity={0.12} />
       <Polygon points="30,30 54,22 50,66 30,78" fill="#000000" opacity={0.3} />
-      {fleck && (
+      {face && (
+        <>
+          <Circle cx={23} cy={42} r={2.2} fill={face} />
+          <Circle cx={37} cy={42} r={2.2} fill={face} />
+          <Path d="M23 50 Q30 56 37 50" fill="none" stroke={face} strokeWidth={2} strokeLinecap="round" />
+        </>
+      )}
+      {fleck && !face && (
         <>
           <Circle cx={20} cy={44} r={3} fill={fleck} />
           <Circle cx={38} cy={58} r={2.5} fill={fleck} />

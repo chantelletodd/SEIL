@@ -10,6 +10,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DatabaseNotice } from '@/components/DatabaseNotice';
 import { DatabaseProvider } from '@/db/DatabaseProvider';
 import { FocusProvider } from '@/db/FocusProvider';
+import { WelcomeProvider } from '@/db/WelcomeProvider';
+import { DraftsProvider } from '@/state/DraftsProvider';
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -28,7 +30,11 @@ export default function RootLayout() {
       <DatabaseProvider>
         <DatabaseNotice>
           <FocusProvider>
-            <Slot />
+            <WelcomeProvider>
+              <DraftsProvider>
+                <Slot />
+              </DraftsProvider>
+            </WelcomeProvider>
           </FocusProvider>
         </DatabaseNotice>
       </DatabaseProvider>

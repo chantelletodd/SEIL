@@ -12,6 +12,7 @@ export function Screen({ children }: { children: ReactNode }) {
     <View style={styles.screen}>
       <Glow />
       <ScrollView
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing.xl }]}>
         {children}
       </ScrollView>

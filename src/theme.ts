@@ -21,6 +21,7 @@ export const colors = {
   altarCrystal: '#7E5BB5',
   glow: '#E59BB0', // soft light at the top of each screen
   ring: '#3A3249', // circles behind the altar
+  inputLine: '#7A6C5A', // around text boxes on pearl
   scrim: 'rgba(10,8,14,0.65)', // dims the screen behind a sheet
 };
 
@@ -45,5 +46,6 @@ export const type = {
 
 export const shadows = {
   bar: '0 -8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.07)',
+  card: '0 14px 30px rgba(0,0,0,0.45)',
   panel: '0 8px 22px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07)',
 };

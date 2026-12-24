@@ -19,6 +19,7 @@ export type CrystalContent = {
   area: string;
   color: string;
   fleck?: string; // small flecks inside the stone
+  pale?: true; // needs a dark face to be seen
   prompt: string;
   words: readonly [string, string, string, string];
   habits: readonly [string, string, string];
@@ -32,7 +33,7 @@ export const crystals: readonly CrystalContent[] = [
     area: 'Physical Health',
     color: '#2F7A5A',
     fleck: '#FF6B7A',
-    prompt: 'How does your body feel this morning?',
+    prompt: 'How does your body feel today?',
     words: ['Rested', 'Tense', 'Achy', 'Tired'],
     habits: ['Drink a glass of water', 'Move for 20 minutes', 'Stretch before bed'],
     goal: 'Walk three mornings this week',
@@ -52,6 +53,7 @@ export const crystals: readonly CrystalContent[] = [
     stone: 'Rose Quartz',
     area: 'Relationships',
     color: '#E59BB0',
+    pale: true,
     prompt: 'Who would you like to feel closer to?',
     words: ['Family', 'A friend', 'Partner', 'Myself'],
     habits: ['Send a kind message', 'Listen without planning a reply', 'Thank someone'],
@@ -62,6 +64,7 @@ export const crystals: readonly CrystalContent[] = [
     stone: 'Citrine',
     area: 'Purpose & Work',
     color: '#E5B23C',
+    pale: true,
     prompt: 'What work felt meaningful recently?',
     words: ['Helping', 'Making', 'Learning', 'A win'],
     habits: ['Choose one priority', 'Focus for 25 minutes', 'Note one win'],
@@ -72,6 +75,7 @@ export const crystals: readonly CrystalContent[] = [
     stone: 'Aventurine',
     area: 'Financial Wellbeing',
     color: '#8FD6A8',
+    pale: true,
     prompt: 'What did you spend on that felt worth it?',
     words: ['Food', 'Home', 'Fun', 'A gift'],
     habits: ['Check your balance', 'Log today’s spending', 'Pause before buying'],
@@ -92,6 +96,7 @@ export const crystals: readonly CrystalContent[] = [
     stone: 'Clear Quartz',
     area: 'Spirit',
     color: '#CFE0EA',
+    pale: true,
     prompt: 'What are you grateful for today?',
     words: ['People', 'Rest', 'Home', 'Nature'],
     habits: ['Sit in quiet', 'Name three gratitudes', 'Look at the sky'],

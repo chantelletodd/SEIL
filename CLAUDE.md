@@ -41,6 +41,7 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - Saving needs https or localhost, so it does not work at the `http://192...` address.
 - Saving works on iPhone (tested 24 December 2026). The home screen app and Safari keep separate data, so people should add Séil to their home screen before they start using it.
 - Only one tab can use the database. `DatabaseNotice` handles the second one.
+- Journal words are not saved until week 7. Until then `DraftsProvider` holds them in memory, and the screen says so.
 - Read and change the focus crystals through `useFocus()`, never straight from the database.
 
 ## Design

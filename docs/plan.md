@@ -58,7 +58,7 @@ Crystal content ships with the app as a fixed file.
 
 | Stone, area | Colour | Prompt and words | Habits | Goal |
 | --- | --- | --- | --- | --- |
-| Bloodstone, Physical Health | #2F7A5A | How does your body feel this morning? Rested, Tense, Achy, Tired | Drink a glass of water; Move for 20 minutes; Stretch before bed | Walk three mornings this week |
+| Bloodstone, Physical Health | #2F7A5A | How does your body feel today? Rested, Tense, Achy, Tired | Drink a glass of water; Move for 20 minutes; Stretch before bed | Walk three mornings this week |
 | Amethyst, Mental Clarity | #9B72CF | What is taking up space in your mind? Work, People, Money, A worry | Write a short to-do list; Take a screen break; Read 10 pages | Keep one evening free of screens |
 | Rose Quartz, Relationships | #E59BB0 | Who would you like to feel closer to? Family, A friend, Partner, Myself | Send a kind message; Listen without planning a reply; Thank someone | Arrange time with a friend |
 | Citrine, Purpose & Work | #E5B23C | What work felt meaningful recently? Helping, Making, Learning, A win | Choose one priority; Focus for 25 minutes; Note one win | Finish the first draft of a project |
@@ -94,7 +94,7 @@ Testers get the link in week 9; public launch at the end of March. No app store 
 - [x] Week 1, from 4 Jan: project, theme file, fonts, bottom bar. Done when it runs on your phone.
 - [x] Week 2, from 11 Jan: crystal component, content file, database. Publish a first link and check saving works on your iPhone.
 - [x] Week 3, from 18 Jan: altar with shelf, stones guide, choosing focus. Done when focus survives a restart.
-- [ ] Week 4, from 25 Jan: welcome cards and crystal screen with reflect prompt.
+- [x] Week 4, from 25 Jan: welcome cards and crystal screen with reflect prompt.
 - [ ] Week 5, from 1 Feb: One thing for habits, confirmation and undo.
 - [ ] Week 6, from 8 Feb: goals, limit of three, feelings, your own habits and goals.
 - [ ] Week 7, from 15 Feb: journal saving, passcode for private entries, export.

@@ -1,17 +1,19 @@
 import { fireEvent, screen } from '@testing-library/react-native';
-import { renderRouter } from 'expo-router/testing-library';
-import path from 'node:path';
 
-const appDir = path.resolve(__dirname, '../app');
+import { openApp, skipWelcome } from '@/testing/app';
+import { memoryDb } from '@/testing/memoryDb';
 
-// Jest has no real SQLite. db.test.ts covers the database; here it just never finishes opening.
-jest.mock('expo-sqlite', () => ({ openDatabaseAsync: () => new Promise(() => {}) }));
+let mockDb: ReturnType<typeof memoryDb>['db'];
+jest.mock('expo-sqlite', () => ({ openDatabaseAsync: async () => mockDb }));
 
 const tab = (name: string) => screen.getByRole('tab', { name });
 
 describe('bottom bar', () => {
   beforeEach(async () => {
-    await renderRouter(appDir, { initialUrl: '/' });
+    mockDb = memoryDb().db;
+    await skipWelcome(mockDb);
+    await openApp();
+    await screen.findByText('Choose a focus, if you like');
   });
 
   it('opens on Altar with three tabs in order', () => {

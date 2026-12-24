@@ -1,21 +1,11 @@
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { renderRouter } from 'expo-router/testing-library';
-import path from 'node:path';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { loadFocus } from '@/db/focus';
+import { openApp, skipWelcome } from '@/testing/app';
 import { memoryDb } from '@/testing/memoryDb';
-
-const appDir = path.resolve(__dirname, '../app');
 
 let mockDb: ReturnType<typeof memoryDb>['db'];
 jest.mock('expo-sqlite', () => ({ openDatabaseAsync: async () => mockDb }));
-
-/** Opens the app as if from closed. Saved data stays. */
-async function openApp(initialUrl = '/') {
-  await cleanup();
-  delete (globalThis as { __seilDatabase?: unknown }).__seilDatabase;
-  await renderRouter(appDir, { initialUrl });
-}
 
 const press = (role: 'button' | 'checkbox', name: string | RegExp) =>
   fireEvent.press(screen.getByRole(role, { name }));
@@ -24,12 +14,13 @@ const picked = () =>
   screen.getAllByRole('checkbox', { checked: true }).map((row) => String(row.props['aria-label'] ?? row.props.accessibilityLabel).split(',')[0]);
 
 async function openPicker() {
-  await press('button', /focus/);
+  await press('button', /^(Choose a focus|Change your focus)/);
   await screen.findByText('What would you like to care for?');
 }
 
 beforeEach(async () => {
   mockDb = memoryDb().db;
+  await skipWelcome(mockDb);
   await openApp();
   await screen.findByText('Choose a focus, if you like');
 });
