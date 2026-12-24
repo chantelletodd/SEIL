@@ -63,13 +63,13 @@ it('changes nothing when leaving without Done', async () => {
   expect(await loadFocus(mockDb)).toEqual([]);
 });
 
-it('goes back to all seven with Keep all 7, once Done is pressed', async () => {
+it('goes back to all seven with Deselect all, once Done is pressed', async () => {
   await openPicker();
   await pick('Citrine');
   await press('button', 'Done');
   await screen.findByText('Change your focus');
   await openPicker();
-  await press('button', 'Keep all 7');
+  await press('button', 'Deselect all');
   expect(await loadFocus(mockDb)).toEqual(['citrine']);
   await press('button', 'Done');
   expect(await screen.findByText('Choose a focus, if you like')).toBeVisible();

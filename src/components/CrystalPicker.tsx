@@ -52,7 +52,13 @@ export function CrystalPicker({ picks, onChange, failed }: CrystalPickerProps) {
       {!lasting && (
         <Body style={styles.line}>This page can’t save, so your choice lasts until you close it.</Body>
       )}
-      <Button look="link" label="Keep all 7" onPress={() => onChange([])} />
+      <Button
+        look="link"
+        label="Deselect all"
+        disabled={picks.length === 0}
+        style={{ opacity: picks.length === 0 ? 0.5 : 1 }}
+        onPress={() => onChange([])}
+      />
     </View>
   );
 }
