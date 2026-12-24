@@ -60,6 +60,11 @@ export const migrations: readonly string[] = [
     created_at TEXT NOT NULL
   );
   `,
+  // Clears what the week 2 test page saved. Nobody could choose a focus before this version.
+  `
+  DELETE FROM focus;
+  UPDATE settings SET focus_chosen_on = NULL;
+  `,
 ];
 
 /** Brings the database up to date. Each step fully succeeds or changes nothing. */

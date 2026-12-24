@@ -41,7 +41,7 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - Saving needs https or localhost, so it does not work at the `http://192...` address.
 - Saving works on iPhone (tested 24 December 2026). The home screen app and Safari keep separate data, so people should add Séil to their home screen before they start using it.
 - Only one tab can use the database. `DatabaseNotice` handles the second one.
-- `src/app/check.tsx` is a temporary test page. Remove it in week 3.
+- Read and change the focus crystals through `useFocus()`, never straight from the database.
 
 ## Design
 - Dark plum background, pearl for large cards, cream for main buttons and tap targets.

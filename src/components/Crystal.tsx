@@ -8,7 +8,8 @@ type CrystalProps = {
   fleck?: string;
   /** Height of the stone itself. The glow and sparkles reach a little further. */
   size: number;
-  glow?: boolean;
+  /** How strong the glow is, from 0 (none) to 1. */
+  glow?: number;
   /** How many groups of sparkles to show as a crystal grows. Never show the count as a number. */
   sparkles?: 0 | 1 | 2 | 3;
 };
@@ -20,15 +21,13 @@ const SPARKLES = [
 ];
 
 /** A decorative stone. Screen readers skip it, so always put its name in nearby text or a label. */
-export function Crystal({ color, fleck, size, glow = false, sparkles = 0 }: CrystalProps) {
+export function Crystal({ color, fleck, size, glow = 0, sparkles = 0 }: CrystalProps) {
   const id = `crystal${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-  const roomy = glow || sparkles > 0;
-  const [x, y, w, h] = roomy ? [-12, -12, 84, 104] : [0, 0, 60, 80];
   const scale = size / 80;
 
   return (
-    <Svg width={w * scale} height={h * scale} viewBox={`${x} ${y} ${w} ${h}`} aria-hidden>
-      {glow && (
+    <Svg width={84 * scale} height={104 * scale} viewBox="-12 -12 84 104" aria-hidden>
+      {glow > 0 && (
         <>
           <Defs>
             <RadialGradient id={id}>
@@ -37,7 +36,7 @@ export function Crystal({ color, fleck, size, glow = false, sparkles = 0 }: Crys
               <Stop offset="1" stopColor={color} stopOpacity={0} />
             </RadialGradient>
           </Defs>
-          <Ellipse cx={30} cy={40} rx={42} ry={52} fill={`url(#${id})`} />
+          <Ellipse cx={30} cy={40} rx={42} ry={52} fill={`url(#${id})`} opacity={glow} />
         </>
       )}
       {SPARKLES.slice(0, sparkles).map((d) => (

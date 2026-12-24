@@ -1,31 +1,10 @@
-import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
-
 import type { CrystalId } from '@/content/crystals';
 import { loadFocus, saveFocus } from '@/db/focus';
-import { migrate, migrations, type Db } from '@/db/schema';
+import { migrate, migrations } from '@/db/schema';
 import { loadSettings, saveSettings } from '@/db/settings';
+import { memoryDb } from '@/testing/memoryDb';
 
-// Runs our SQL on Node's own SQLite. The browser version is checked in a real browser.
-function memoryDb() {
-  const raw = new DatabaseSync(':memory:');
-  const db = {
-    execAsync: async (sql: string) => raw.exec(sql),
-    runAsync: async (sql: string, params: SQLInputValue[] = []) => raw.prepare(sql).run(...params),
-    getFirstAsync: async (sql: string) => raw.prepare(sql).get() ?? null,
-    getAllAsync: async (sql: string) => raw.prepare(sql).all(),
-    withTransactionAsync: async (work: () => Promise<void>) => {
-      raw.exec('BEGIN');
-      try {
-        await work();
-        raw.exec('COMMIT');
-      } catch (error) {
-        raw.exec('ROLLBACK');
-        throw error;
-      }
-    },
-  } as unknown as Db;
-  return { raw, db };
-}
+const day = '2027-01-18T09:00:00.000Z';
 
 async function ready() {
   const opened = memoryDb();
@@ -45,10 +24,19 @@ describe('migrate', () => {
 
   it('keeps saved data when run again and when upgrading', async () => {
     const { db } = await ready();
-    await saveFocus(db, ['citrine']);
+    await saveFocus(db, ['citrine'], day);
     await migrate(db);
     await migrate(db, [...migrations, 'ALTER TABLE settings ADD COLUMN extra TEXT']);
     expect(await loadFocus(db)).toEqual(['citrine']);
+  });
+
+  it('clears what the week 2 test page saved', async () => {
+    const { db } = memoryDb();
+    await migrate(db, migrations.slice(0, 1));
+    await saveFocus(db, ['amethyst'], day);
+    await migrate(db);
+    expect(await loadFocus(db)).toEqual([]);
+    expect((await loadSettings(db)).focusChosenOn).toBeNull();
   });
 
   it('undoes a step that fails part way', async () => {
@@ -78,9 +66,12 @@ describe('settings', () => {
 describe('focus', () => {
   it('keeps the order chosen and replaces the earlier choice', async () => {
     const { db } = await ready();
-    await saveFocus(db, ['carnelian', 'amethyst', 'citrine']);
-    await saveFocus(db, ['clear-quartz', 'amethyst']);
+    await saveFocus(db, ['carnelian', 'amethyst', 'citrine'], day);
+    await saveFocus(db, ['clear-quartz', 'amethyst'], day);
     expect(await loadFocus(db)).toEqual(['clear-quartz', 'amethyst']);
+    expect((await loadSettings(db)).focusChosenOn).toBe(day);
+    await saveFocus(db, [], day);
+    expect((await loadSettings(db)).focusChosenOn).toBeNull();
   });
 
   it.each<[string, CrystalId[]]>([
@@ -88,14 +79,14 @@ describe('focus', () => {
     ['the same crystal twice', ['bloodstone', 'bloodstone']],
   ])('refuses %s and keeps the earlier choice', async (_name, ids) => {
     const { db } = await ready();
-    await saveFocus(db, ['amethyst']);
-    await expect(saveFocus(db, ids)).rejects.toThrow();
+    await saveFocus(db, ['amethyst'], day);
+    await expect(saveFocus(db, ids, day)).rejects.toThrow();
     expect(await loadFocus(db)).toEqual(['amethyst']);
   });
 
   it('handles two saves at once', async () => {
     const { db } = await ready();
-    await Promise.all([saveFocus(db, ['amethyst', 'citrine']), saveFocus(db, ['carnelian'])]);
+    await Promise.all([saveFocus(db, ['amethyst', 'citrine'], day), saveFocus(db, ['carnelian'], day)]);
     expect(await loadFocus(db)).toEqual(['carnelian']);
   });
 });
