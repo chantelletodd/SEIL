@@ -12,6 +12,7 @@ import { DatabaseProvider } from '@/db/DatabaseProvider';
 import { FocusProvider } from '@/db/FocusProvider';
 import { GoalsProvider } from '@/db/GoalsProvider';
 import { HabitsProvider } from '@/db/HabitsProvider';
+import { JournalProvider } from '@/db/JournalProvider';
 import { WelcomeProvider } from '@/db/WelcomeProvider';
 import { DraftsProvider } from '@/state/DraftsProvider';
 import { OneThingProvider } from '@/state/OneThingProvider';
@@ -37,9 +38,11 @@ export default function RootLayout() {
               <HabitsProvider>
                 <GoalsProvider>
                   <OneThingProvider>
-                    <DraftsProvider>
-                      <Slot />
-                    </DraftsProvider>
+                    <JournalProvider>
+                      <DraftsProvider>
+                        <Slot />
+                      </DraftsProvider>
+                    </JournalProvider>
                   </OneThingProvider>
                 </GoalsProvider>
               </HabitsProvider>

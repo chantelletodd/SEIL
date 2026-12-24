@@ -37,9 +37,9 @@ it('holds one word at a time, and tapping it again clears it', async () => {
   expect(screen.queryByRole('radio', { checked: true })).toBeNull();
 });
 
-it('keeps words per crystal until the app closes, and says they are not saved', async () => {
+it('keeps unsaved words per crystal until the app closes', async () => {
   await press(/^Citrine/);
-  await screen.findByText(/aren’t saved yet/);
+  await screen.findByText('Your journal stays on this device.');
   await fireEvent.changeText(box(), 'Finished the draft');
   await press('Done for now');
   await screen.findByText('Change your focus');
@@ -50,11 +50,11 @@ it('keeps words per crystal until the app closes, and says they are not saved', 
   await press('Back to altar');
   await screen.findByText('Change your focus');
   await press(/^Citrine/);
-  await screen.findByText(/aren’t saved yet/);
+  await screen.findByText('Your journal stays on this device.');
   expect(box().props.value).toBe('Finished the draft');
 
   await openApp('/crystal/citrine');
-  await screen.findByText(/aren’t saved yet/);
+  await screen.findByText('Your journal stays on this device.');
   expect(box().props.value).toBe('');
 });
 

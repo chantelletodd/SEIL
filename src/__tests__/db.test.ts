@@ -39,6 +39,19 @@ describe('migrate', () => {
     expect((await loadSettings(db)).focusChosenOn).toBeNull();
   });
 
+  it('adds the passcode without touching goals, habits or focus', async () => {
+    const { raw, db } = memoryDb();
+    await migrate(db, migrations.slice(0, 2));
+    await saveFocus(db, ['citrine'], day);
+    raw.exec("INSERT INTO goal (pillar_id, text, created_at) VALUES ('citrine', 'A goal', '2027-02-01')");
+    raw.exec("INSERT INTO completion (pillar_id, type, text, done_at) VALUES ('citrine', 'habit', 'A habit', '2027-02-01')");
+    await migrate(db);
+    expect(await loadFocus(db)).toEqual(['citrine']);
+    expect(raw.prepare('SELECT text FROM goal').get()?.text).toBe('A goal');
+    expect(raw.prepare('SELECT text FROM completion').get()?.text).toBe('A habit');
+    expect(raw.prepare('SELECT passcode FROM settings').get()?.passcode).toBeNull();
+  });
+
   it('undoes a step that fails part way', async () => {
     const { raw, db } = await ready();
     await expect(migrate(db, [...migrations, 'CREATE TABLE half (id); NOT SQL'])).rejects.toThrow();

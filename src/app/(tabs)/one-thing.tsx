@@ -4,6 +4,7 @@ import { GoalCard } from '@/components/GoalCard';
 import { HabitCard } from '@/components/HabitCard';
 import { Screen } from '@/components/Screen';
 import { Body, Heading } from '@/components/Text';
+import { YouButton } from '@/components/YouButton';
 import { crystalIds } from '@/content/crystals';
 import { useFocus } from '@/db/FocusProvider';
 import { useHabits } from '@/db/HabitsProvider';
@@ -26,6 +27,7 @@ export default function OneThingScreen() {
     <>
       <View>
         <Heading style={styles.center}>Just one thing</Heading>
+        <YouButton />
         <Body role="status" style={styles.line}>{line}</Body>
       </View>
       <View role="radiogroup" aria-label="What to show" style={styles.switch}>

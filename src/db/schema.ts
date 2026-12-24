@@ -65,6 +65,8 @@ export const migrations: readonly string[] = [
   DELETE FROM focus;
   UPDATE settings SET focus_chosen_on = NULL;
   `,
+  // A scrambled passcode, as "salt:hash". Never the digits themselves.
+  'ALTER TABLE settings ADD COLUMN passcode TEXT;',
 ];
 
 /** Brings the database up to date. Each step fully succeeds or changes nothing. */

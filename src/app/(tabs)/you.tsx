@@ -1,0 +1,50 @@
+import { useRouter, type Href } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { Screen } from '@/components/Screen';
+import { Body, Heading } from '@/components/Text';
+import { colors, fonts, radius, shadows, spacing } from '@/theme';
+
+const rows: readonly { label: string; href: Href }[] = [
+  { label: 'Your journal', href: '/journal' },
+  { label: 'Locked entries', href: '/locked' },
+  { label: 'Save a copy of my data', href: '/copy' },
+];
+
+export default function YouScreen() {
+  const router = useRouter();
+  return (
+    <Screen>
+      <Heading style={styles.title}>You</Heading>
+      <View style={styles.list}>
+        {rows.map(({ label, href }) => (
+          <Pressable key={label} role="link" aria-label={label} onPress={() => router.push(href)} style={styles.row}>
+            <Body style={styles.label}>{label}</Body>
+            <Body style={styles.arrow}>›</Body>
+          </Pressable>
+        ))}
+      </View>
+      <Body style={styles.note}>Everything you save stays on this device.</Body>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  title: { textAlign: 'center', marginBottom: spacing.lg },
+  list: { gap: spacing.md },
+  row: {
+    minHeight: 57,
+    paddingHorizontal: 18,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.panel,
+    backgroundColor: colors.surface,
+    boxShadow: shadows.panel,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
+  label: { flexShrink: 1, fontFamily: fonts.bodySemiBold },
+  arrow: { fontSize: 20, color: colors.textMuted },
+  note: { marginTop: spacing.lg, textAlign: 'center', color: colors.textMuted },
+});

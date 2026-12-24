@@ -7,6 +7,7 @@ import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { StonesGuide } from '@/components/StonesGuide';
 import { Body, Heading } from '@/components/Text';
+import { YouButton } from '@/components/YouButton';
 import { useFocus } from '@/db/FocusProvider';
 import { colors, fonts, minTapTarget, shadows } from '@/theme';
 
@@ -27,6 +28,7 @@ export default function AltarScreen() {
           onPress={() => setGuideOpen(true)}>
           <Body style={styles.guideText}>?</Body>
         </Pressable>
+        <YouButton />
       </View>
       {focus && (
         <>

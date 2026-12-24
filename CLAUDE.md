@@ -21,7 +21,7 @@ Add packages with `npx expo install <name>` so versions match the SDK. Expo chan
 - `npm run phone`: run so a phone on the same Wi-Fi can open it
 - `npm run typecheck`, `npm test`, `npx expo-doctor`: run all three before calling work done
 - `npm run build:web`: build into `dist/`
-- Publish to https://seil.expo.app: `npm run build:web`, then `npx eas-cli@latest deploy --prod`. Only when asked.
+- Publish to https://seil.expo.app: `npm run build:web`, then `npx eas-cli@latest deploy --prod`. Only when asked. Then compare the live page for a changed screen with its file in `dist/`, such as `/locked` with `dist/locked.html`. Twice, a new version only appeared after publishing again, so repeat the deploy if the old one is still there after two minutes.
 
 Also check visual changes in a browser at 390×844 against the mockup. Passing tests do not show missing styles.
 
@@ -33,6 +33,7 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - Choose a font family from `fonts` instead of setting `fontWeight`.
 - `src/content/crystals.ts`: the seven stones. Their ids are saved in people’s data, so never rename one.
 - The tabs forget which one was open when another screen covers them. Return with `router.dismissTo('/one-thing')`, not `back()`.
+- In tests that open the app, `findBy` waits in pretend time. For real background work, such as checking a passcode, use `waitForReal()`. Change the date mid-test with `jest.setSystemTime()`, not `setTime()`.
 - Tests live in `src/__tests__/`, never in `src/app/`, where files become routes.
 
 ## Saved data
@@ -42,7 +43,9 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - Saving needs https or localhost, so it does not work at the `http://192...` address.
 - Saving works on iPhone (tested 24 December 2026). The home screen app and Safari keep separate data, so people should add Séil to their home screen before they start using it.
 - Only one tab can use the database. `DatabaseNotice` handles the second one.
-- Journal words are not saved until week 7. Until then `DraftsProvider` holds them in memory, and the screen says so.
+- Journal entries go through `useJournal()`. Unsaved words wait in `DraftsProvider`, in memory only.
+- Load locked entries only after the passcode is checked, and drop them when the screen closes or the app is put away. Never show their words anywhere else.
+- A new kind of saved data must also go into the copy people can save, in `src/db/copy.ts`.
 - Read and change the focus crystals through `useFocus()`, never straight from the database.
 - Read and change habits through `useHabits()` and goals through `useGoals()` in the same way.
 - Each crystal holds one goal at a time. Run several changes together with `inTransaction()`.
