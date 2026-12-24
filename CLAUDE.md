@@ -32,6 +32,7 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - `src/theme.ts`: every colour, size and font. No raw hex values in screens.
 - Choose a font family from `fonts` instead of setting `fontWeight`.
 - `src/content/crystals.ts`: the seven stones. Their ids are saved in people’s data, so never rename one.
+- The tabs forget which one was open when another screen covers them. Return with `router.dismissTo('/one-thing')`, not `back()`.
 - Tests live in `src/__tests__/`, never in `src/app/`, where files become routes.
 
 ## Saved data
@@ -43,7 +44,9 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - Only one tab can use the database. `DatabaseNotice` handles the second one.
 - Journal words are not saved until week 7. Until then `DraftsProvider` holds them in memory, and the screen says so.
 - Read and change the focus crystals through `useFocus()`, never straight from the database.
-- Read and tick off habits through `useHabits()` in the same way.
+- Read and change habits through `useHabits()` and goals through `useGoals()` in the same way.
+- Each crystal holds one goal at a time. Run several changes together with `inTransaction()`.
+- Someone's own habit points to the suggestion it replaces by its text, so rewording a suggestion in `crystals.ts` needs a migration.
 - A day runs from 4am to 4am on the phone's clock. Use `src/state/day.ts`, never midnight.
 - Wrap buttons that swap for another button, or that undo on a second tap, in `useTapGuard()`.
 

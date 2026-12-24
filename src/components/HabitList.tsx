@@ -1,9 +1,11 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { CrystalContent } from '@/content/crystals';
-import type { Habit } from '@/content/habits';
+import { habitsOf, type Habit } from '@/content/habits';
 import { useHabits } from '@/db/HabitsProvider';
+import { useOneThing } from '@/state/OneThingProvider';
 import { useTapGuard } from '@/state/useTapGuard';
 import { colors, fonts, spacing } from '@/theme';
 
@@ -12,7 +14,9 @@ import { Body, Heading } from './Text';
 
 /** A stone's three habits. Tapping one marks it done, and tapping it again takes that back. */
 export function HabitList({ crystal }: { crystal: CrystalContent }) {
-  const { isDone, lasting, setDone } = useHabits();
+  const router = useRouter();
+  const { isDone, own, lasting, setDone } = useHabits();
+  const { added, clearAdded } = useOneThing();
   const guard = useTapGuard();
   const [latest, setLatest] = useState<Habit | null>(null);
   const [failed, setFailed] = useState(false);
@@ -22,6 +26,7 @@ export function HabitList({ crystal }: { crystal: CrystalContent }) {
   const save = async (habit: Habit, done: boolean) => {
     try {
       await setDone(habit, done);
+      clearAdded();
       setLatest(done ? habit : null);
       setFailed(false);
     } catch (error) {
@@ -30,14 +35,15 @@ export function HabitList({ crystal }: { crystal: CrystalContent }) {
     }
   };
 
+  const justAdded = added?.kind === 'habit' && added.pillar === crystal.id;
   const confirmed = latest && isDone(latest) ? latest : null;
 
   return (
     <>
       <Heading aria-level={2} style={styles.title}>Pick a tiny win</Heading>
       <View style={styles.list}>
-        {crystal.habits.map((text) => {
-          const habit = { pillar: crystal.id, text };
+        {habitsOf(crystal, own).map((habit) => {
+          const { text } = habit;
           const done = isDone(habit);
           const color = done ? colors.onDark : colors.textOnLight;
           return (
@@ -55,6 +61,7 @@ export function HabitList({ crystal }: { crystal: CrystalContent }) {
         })}
       </View>
       <View role="status">
+        {justAdded && <Body style={styles.note}>Added. This one is yours.</Body>}
         {confirmed && (
           <Body style={styles.note}>
             Nicely done. {lasting ? `Saved for ${crystal.area}.` : 'This page can’t save, so it goes when you close Séil.'}
@@ -71,6 +78,12 @@ export function HabitList({ crystal }: { crystal: CrystalContent }) {
           onPress={() => guard(confirmed.text, () => void save(confirmed, false))}
         />
       )}
+      <Button
+        look="link"
+        color={colors.textOnLight}
+        label="Write my own habit"
+        onPress={() => router.push({ pathname: '/write/habit', params: { for: crystal.id, from: 'crystal' } })}
+      />
     </>
   );
 }

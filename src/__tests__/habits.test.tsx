@@ -7,6 +7,7 @@ import { loadHabitsDone, saveHabitDone, undoHabitDone } from '@/db/completions';
 import { saveFocus } from '@/db/focus';
 import { dayNumber, startOfDay, startOfNextDay } from '@/state/day';
 import { openApp, skipWelcome } from '@/testing/app';
+import { passTime, setTime } from '@/testing/clock';
 import { memoryDb } from '@/testing/memoryDb';
 
 let mockDb: ReturnType<typeof memoryDb>['db'];
@@ -17,17 +18,6 @@ const water = { pillar: 'bloodstone', text: 'Drink a glass of water' } as const;
 const at = (day: number, hour: number, minute = 0) => new Date(2027, 1, day, hour, minute); // February 2027
 const rows = () => raw.prepare('SELECT count(*) AS n FROM completion').get()?.n;
 
-// Only the date is faked, so waiting still works.
-const setTime = (now: Date) =>
-  jest.useFakeTimers({
-    now,
-    doNotFake: [
-      'hrtime', 'nextTick', 'performance', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame',
-      'requestIdleCallback', 'cancelIdleCallback', 'setImmediate', 'clearImmediate', 'setInterval',
-      'clearInterval', 'setTimeout', 'clearTimeout',
-    ],
-  });
-const wait = (ms: number) => jest.setSystemTime(Date.now() + ms);
 
 beforeEach(async () => {
   setTime(at(1, 9));
@@ -89,7 +79,7 @@ describe('saving habits', () => {
 });
 
 const press = (name: string | RegExp) => {
-  wait(1000);
+  passTime();
   return fireEvent.press(screen.getByRole('button', { name }));
 };
 const heading = () => String(screen.getByRole('heading', { name: /^(?!Just one thing)/ }).props.children);
@@ -163,7 +153,7 @@ describe('One thing', () => {
       await press('Carry on');
     }
     expect(screen.getByText('Done for today')).toBeVisible();
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('button', { name: /I did it|Show me/ })).toBeNull();
 
     jest.setSystemTime(at(2, 7));
     await act(async () => wake('active'));
@@ -187,7 +177,7 @@ describe('One thing', () => {
 describe('crystal screen', () => {
   const box = (name: string) => screen.getByRole('checkbox', { name });
   const tap = async (name: string) => {
-    wait(1000);
+    passTime();
     await fireEvent.press(box(name));
   };
 

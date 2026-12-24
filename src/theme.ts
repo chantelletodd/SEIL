@@ -23,6 +23,8 @@ export const colors = {
   glow: '#E59BB0', // soft light at the top of each screen
   ring: '#3A3249', // circles behind the altar
   inputLine: '#7A6C5A', // around text boxes on pearl
+  dashed: '#8A7FA0', // dashed buttons and text boxes on plum
+  divider: '#D9CCB6', // fine line on pearl
   scrim: 'rgba(10,8,14,0.65)', // dims the screen behind a sheet
 };
 

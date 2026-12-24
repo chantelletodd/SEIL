@@ -5,9 +5,9 @@ import type { CrystalContent } from '@/content/crystals';
 import { colors } from '@/theme';
 
 /** A large tick in a stone's colour. Decorative, so always say what happened in nearby text. */
-export function Tick({ crystal }: { crystal: CrystalContent }) {
+export function Tick({ crystal, size = 84 }: { crystal: CrystalContent; size?: number }) {
   return (
-    <View aria-hidden style={[styles.circle, { backgroundColor: crystal.color }]}>
+    <View aria-hidden style={[styles.circle, { width: size, height: size, backgroundColor: crystal.color }]}>
       <Svg width={44} height={44} viewBox="0 0 24 24">
         <Path
           d="M5 12.5 L10 17.5 L19 7"
@@ -23,5 +23,5 @@ export function Tick({ crystal }: { crystal: CrystalContent }) {
 }
 
 const styles = StyleSheet.create({
-  circle: { width: 84, height: 84, borderRadius: 42, alignItems: 'center', justifyContent: 'center' },
+  circle: { borderRadius: 42, alignItems: 'center', justifyContent: 'center' },
 });

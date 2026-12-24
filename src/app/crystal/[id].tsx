@@ -1,15 +1,19 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect } from 'react';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Crystal } from '@/components/Crystal';
+import { GoalOffer } from '@/components/GoalOffer';
 import { HabitList } from '@/components/HabitList';
 import { PearlCard } from '@/components/PearlCard';
 import { Screen } from '@/components/Screen';
 import { Body, Heading } from '@/components/Text';
+import { WordChoice } from '@/components/WordChoice';
 import { crystalIds, crystals, type CrystalContent } from '@/content/crystals';
 import { useDraft } from '@/state/DraftsProvider';
-import { colors, fonts, minTapTarget, spacing } from '@/theme';
+import { useOneThing } from '@/state/OneThingProvider';
+import { colors, fonts, spacing } from '@/theme';
 
 // Builds a page for each stone, so a link or refresh works.
 export function generateStaticParams() {
@@ -25,6 +29,9 @@ export default function CrystalRoute() {
 function CrystalScreen({ crystal }: { crystal: CrystalContent }) {
   const router = useRouter();
   const [draft, setDraft] = useDraft(crystal.id);
+  const { clearAdded } = useOneThing();
+  // The "Added" note is only for the first look.
+  useEffect(() => clearAdded, [clearAdded]);
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   return (
@@ -39,23 +46,12 @@ function CrystalScreen({ crystal }: { crystal: CrystalContent }) {
       </View>
       <PearlCard>
         <Heading aria-level={2} style={styles.prompt}>{crystal.prompt}</Heading>
-        <View role="radiogroup" aria-label={crystal.prompt} style={styles.words}>
-          {crystal.words.map((word) => {
-            const chosen = draft.word === word;
-            return (
-              <Pressable
-                key={word}
-                role="radio"
-                aria-checked={chosen}
-                aria-label={word}
-                // Tapping the chosen word again clears it.
-                onPress={() => setDraft({ ...draft, word: chosen ? null : word })}
-                style={[styles.word, chosen && styles.wordChosen]}>
-                <Body style={{ color: chosen ? '#FFFFFF' : colors.textOnLight }}>{word}</Body>
-              </Pressable>
-            );
-          })}
-        </View>
+        <WordChoice
+          label={crystal.prompt}
+          words={crystal.words}
+          chosen={draft.word}
+          onChange={(word) => setDraft({ ...draft, word })}
+        />
         <TextInput
           multiline
           aria-label="Add a few words, if you like"
@@ -70,8 +66,13 @@ function CrystalScreen({ crystal }: { crystal: CrystalContent }) {
       <View style={styles.gap} />
       <PearlCard>
         <HabitList crystal={crystal} />
-        <Button look="dark" label="Done for now" onPress={leave} style={styles.done} />
       </PearlCard>
+      <View style={styles.gap} />
+      <PearlCard>
+        <GoalOffer crystal={crystal} />
+      </PearlCard>
+      <View style={styles.gap} />
+      <Button label="Done for now" onPress={leave} />
     </Screen>
   );
 }
@@ -88,16 +89,6 @@ const styles = StyleSheet.create({
   crystal: { alignItems: 'center', marginBottom: spacing.lg },
   hello: { fontSize: 26, lineHeight: 30, textAlign: 'center' },
   prompt: { fontSize: 26, lineHeight: 31, textAlign: 'center', color: colors.textOnLight },
-  words: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.sm },
-  word: {
-    minHeight: minTapTarget,
-    paddingHorizontal: 12,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: colors.raised,
-    justifyContent: 'center',
-  },
-  wordChosen: { backgroundColor: colors.raised },
   input: {
     height: 72,
     padding: 12,
@@ -112,5 +103,4 @@ const styles = StyleSheet.create({
   },
   note: { fontSize: 13, lineHeight: 19, textAlign: 'center', color: colors.textOnLightMuted },
   gap: { height: spacing.md },
-  done: { minHeight: 52 },
 });

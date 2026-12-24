@@ -12,7 +12,8 @@ export default function TabsLayout() {
   // Unseen until we know, so new people don't glimpse the altar before the welcome.
   return (
     <Tabs style={{ flex: 1, opacity: welcomed ? 1 : 0 }}>
-      <TabSlot />
+      {/* Tall pages scroll inside their own space instead of pushing the bar off the screen. */}
+      <TabSlot style={{ flex: 1, minHeight: 0 }} />
       <TabList asChild>
         <TabBar>
           <TabTrigger name="one-thing" href="/one-thing" asChild>
