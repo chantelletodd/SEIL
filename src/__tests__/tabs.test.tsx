@@ -4,6 +4,9 @@ import path from 'node:path';
 
 const appDir = path.resolve(__dirname, '../app');
 
+// Jest has no real SQLite. db.test.ts covers the database; here it just never finishes opening.
+jest.mock('expo-sqlite', () => ({ openDatabaseAsync: () => new Promise(() => {}) }));
+
 const tab = (name: string) => screen.getByRole('tab', { name });
 
 describe('bottom bar', () => {

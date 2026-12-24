@@ -7,6 +7,9 @@ import { Slot } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { DatabaseNotice } from '@/components/DatabaseNotice';
+import { DatabaseProvider } from '@/db/DatabaseProvider';
+
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     CormorantGaramond_600SemiBold,
@@ -21,7 +24,11 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <Slot />
+      <DatabaseProvider>
+        <DatabaseNotice>
+          <Slot />
+        </DatabaseNotice>
+      </DatabaseProvider>
     </SafeAreaProvider>
   );
 }

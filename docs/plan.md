@@ -92,7 +92,7 @@ export const minTapTarget = 44;
 Testers get the link in week 9; public launch at the end of March. No app store account needed. Ask testers to add the app to their home screen, which protects saved data from Safari's 7-day clear-out.
 
 - [x] Week 1, from 4 Jan: project, theme file, fonts, bottom bar. Done when it runs on your phone.
-- [ ] Week 2, from 11 Jan: crystal component, content file, database. Publish a first link and check saving works on your iPhone.
+- [x] Week 2, from 11 Jan: crystal component, content file, database. Publish a first link and check saving works on your iPhone.
 - [ ] Week 3, from 18 Jan: altar with shelf, stones guide, choosing focus. Done when focus survives a restart.
 - [ ] Week 4, from 25 Jan: welcome cards and crystal screen with reflect prompt.
 - [ ] Week 5, from 1 Feb: One thing for habits, confirmation and undo.

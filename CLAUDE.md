@@ -12,7 +12,7 @@ A calm wellbeing app: choose up to three crystals, do one small thing, feel fine
 - All data stays on the device. No accounts, sync or payments in this version.
 
 ## Stack
-Expo SDK 58, Expo Router (static web output), TypeScript, react-native-web, react-native-svg, Jest with React Native Testing Library. `expo-sqlite` arrives in week 2 and needs extra setup on web. Needs Node 22.13 or newer.
+Expo SDK 58, Expo Router (static web output), TypeScript, react-native-web, react-native-svg, Jest with React Native Testing Library. Data is saved with `expo-sqlite`. Needs Node 22.13 or newer.
 
 Add packages with `npx expo install <name>` so versions match the SDK. Expo changes between versions, so check the SDK 58 docs before using an API.
 
@@ -21,6 +21,7 @@ Add packages with `npx expo install <name>` so versions match the SDK. Expo chan
 - `npm run phone`: run so a phone on the same Wi-Fi can open it
 - `npm run typecheck`, `npm test`, `npx expo-doctor`: run all three before calling work done
 - `npm run build:web`: build into `dist/`
+- Publish to https://seil.expo.app: `npm run build:web`, then `npx eas-cli@latest deploy --prod`. Only when asked.
 
 Also check visual changes in a browser at 390×844 against the mockup. Passing tests do not show missing styles.
 
@@ -30,7 +31,17 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - `src/components/`: shared pieces. Wrap screens in `Screen`, and use `Heading` and `Body` for text.
 - `src/theme.ts`: every colour, size and font. No raw hex values in screens.
 - Choose a font family from `fonts` instead of setting `fontWeight`.
+- `src/content/crystals.ts`: the seven stones. Their ids are saved in people’s data, so never rename one.
 - Tests live in `src/__tests__/`, never in `src/app/`, where files become routes.
+
+## Saved data
+- All database code stays in `src/db/`. Screens call its functions and never write SQL.
+- Use only async SQLite calls. The `*Sync` ones need headers that iPhone Safari does not support.
+- To change the tables, add a new entry to `migrations`. Never edit a released one.
+- Saving needs https or localhost, so it does not work at the `http://192...` address.
+- Saving works on iPhone (tested 24 December 2026). The home screen app and Safari keep separate data, so people should add Séil to their home screen before they start using it.
+- Only one tab can use the database. `DatabaseNotice` handles the second one.
+- `src/app/check.tsx` is a temporary test page. Remove it in week 3.
 
 ## Design
 - Dark plum background, pearl for large cards, cream for main buttons and tap targets.

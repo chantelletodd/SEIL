@@ -7,9 +7,29 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#17131F",
-    "platforms": ["web", "ios", "android"],
-    "web": { "output": "static", "bundler": "metro" },
-    "plugins": ["expo-router", "expo-font"],
-    "experiments": { "typedRoutes": true, "reactCompiler": true }
+    "platforms": [
+      "web",
+      "ios",
+      "android"
+    ],
+    "web": {
+      "output": "static",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6ce1e64c-1383-4b4b-a56d-12aa456a32c4"
+      }
+    },
+    "owner": "ctodd11"
   }
 }

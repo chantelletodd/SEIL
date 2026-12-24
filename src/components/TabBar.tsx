@@ -3,7 +3,7 @@ import type { ComponentProps, ComponentType } from 'react';
 import { Pressable, StyleSheet, Text, View, type ViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AltarIcon } from '@/components/TabIcons';
+import { Crystal } from '@/components/Crystal';
 import { colors, maxContentWidth, radius, shadows, spacing, type } from '@/theme';
 
 const ALTAR_SIZE = 72;
@@ -55,7 +55,7 @@ export function AltarTab({ isFocused = false, ...props }: TabProps) {
           boxShadow: `0 0 0 2px ${isFocused ? colors.cream : colors.outline}`,
         },
       ]}>
-      <AltarIcon />
+      <Crystal color={colors.altarCrystal} size={42} />
     </Pressable>
   );
 }

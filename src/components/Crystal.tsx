@@ -1,0 +1,59 @@
+import { useId } from 'react';
+import Svg, { Circle, Defs, Ellipse, Path, Polygon, RadialGradient, Stop } from 'react-native-svg';
+
+import { colors } from '@/theme';
+
+type CrystalProps = {
+  color: string;
+  fleck?: string;
+  /** Height of the stone itself. The glow and sparkles reach a little further. */
+  size: number;
+  glow?: boolean;
+  /** How many groups of sparkles to show as a crystal grows. Never show the count as a number. */
+  sparkles?: 0 | 1 | 2 | 3;
+};
+
+const SPARKLES = [
+  'M-1 6 l2.24 5.76 5.76 2.24 -5.76 2.24 -2.24 5.76 -2.24 -5.76 -5.76 -2.24 5.76 -2.24z',
+  'M61 25 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z',
+  'M60 -3 l1.68 4.32 4.32 1.68 -4.32 1.68 -1.68 4.32 -1.68 -4.32 -4.32 -1.68 4.32 -1.68z M-4 47 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z',
+];
+
+/** A decorative stone. Screen readers skip it, so always put its name in nearby text or a label. */
+export function Crystal({ color, fleck, size, glow = false, sparkles = 0 }: CrystalProps) {
+  const id = `crystal${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const roomy = glow || sparkles > 0;
+  const [x, y, w, h] = roomy ? [-12, -12, 84, 104] : [0, 0, 60, 80];
+  const scale = size / 80;
+
+  return (
+    <Svg width={w * scale} height={h * scale} viewBox={`${x} ${y} ${w} ${h}`} aria-hidden>
+      {glow && (
+        <>
+          <Defs>
+            <RadialGradient id={id}>
+              <Stop offset="0" stopColor={color} stopOpacity={0.85} />
+              <Stop offset="0.6" stopColor={color} stopOpacity={0.4} />
+              <Stop offset="1" stopColor={color} stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Ellipse cx={30} cy={40} rx={42} ry={52} fill={`url(#${id})`} />
+        </>
+      )}
+      {SPARKLES.slice(0, sparkles).map((d) => (
+        <Path key={d} d={d} fill={colors.text} />
+      ))}
+      <Polygon points="30,2 54,22 50,66 30,78 10,66 6,22" fill={color} />
+      <Polygon points="30,2 54,22 30,30 6,22" fill="#FFFFFF" opacity={0.34} />
+      <Polygon points="6,22 30,30 30,78 10,66" fill="#000000" opacity={0.12} />
+      <Polygon points="30,30 54,22 50,66 30,78" fill="#000000" opacity={0.3} />
+      {fleck && (
+        <>
+          <Circle cx={20} cy={44} r={3} fill={fleck} />
+          <Circle cx={38} cy={58} r={2.5} fill={fleck} />
+          <Circle cx={33} cy={17} r={2} fill={fleck} />
+        </>
+      )}
+    </Svg>
+  );
+}
