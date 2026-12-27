@@ -1,5 +1,6 @@
 import { isCrystalId, type CrystalId } from '@/content/crystals';
 
+import { announceSavedChange } from './changes';
 import type { Db } from './schema';
 
 /** One saved entry. The time it was saved is enough to find it again. */
@@ -53,8 +54,10 @@ export async function saveEntry(db: Db, entry: Entry): Promise<void> {
     'INSERT INTO journal_entry (pillar_id, prompt, chip, text, locked, created_at) VALUES (?, ?, ?, ?, ?, ?)',
     [entry.pillar, entry.prompt, entry.word, entry.text || null, entry.locked ? 1 : 0, entry.createdAt],
   );
+  announceSavedChange();
 }
 
 export async function deleteEntry(db: Db, entry: Entry): Promise<void> {
   await db.runAsync('DELETE FROM journal_entry WHERE pillar_id = ? AND created_at = ?', [entry.pillar, entry.createdAt]);
+  announceSavedChange();
 }

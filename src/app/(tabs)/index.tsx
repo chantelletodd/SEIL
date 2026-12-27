@@ -4,21 +4,35 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Altar } from '@/components/Altar';
 import { Button } from '@/components/Button';
+import { CheckIn } from '@/components/CheckIn';
 import { Screen } from '@/components/Screen';
 import { StonesGuide } from '@/components/StonesGuide';
 import { Body, Heading } from '@/components/Text';
 import { YouButton } from '@/components/YouButton';
 import { useFocus } from '@/db/FocusProvider';
+import { useCheckIn } from '@/db/useCheckIn';
 import { colors, fonts, minTapTarget, shadows } from '@/theme';
 
 export default function AltarScreen() {
   const router = useRouter();
   const { focus } = useFocus();
+  const checkIn = useCheckIn();
   const [guideOpen, setGuideOpen] = useState(false);
 
   // Nothing is drawn until the saved choice has loaded, so the wrong altar never flashes up.
   return (
-    <Screen>
+    <Screen
+      overlay={
+        checkIn.asking && (
+          <CheckIn
+            onKeep={checkIn.answer}
+            onChange={() => {
+              checkIn.answer();
+              router.push('/focus');
+            }}
+          />
+        )
+      }>
       <View>
         <Heading style={styles.title}>Your altar</Heading>
         <Pressable

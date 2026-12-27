@@ -2,6 +2,7 @@ import { isCrystalId, type CrystalId } from '@/content/crystals';
 import type { FeelingTime } from '@/content/feelings';
 import { startOfDay } from '@/state/day';
 
+import { announceSavedChange } from './changes';
 import type { Db } from './schema';
 import { inTransaction } from './transaction';
 
@@ -73,8 +74,8 @@ export function undoLetGo(db: Db, goal: Goal): Promise<void> {
   });
 }
 
-export function finishGoal(db: Db, goal: FinishedGoal): Promise<void> {
-  return inTransaction(db, async () => {
+export async function finishGoal(db: Db, goal: FinishedGoal): Promise<void> {
+  await inTransaction(db, async () => {
     await setStatus(db, goal, 'held', 'done');
     await db.runAsync("INSERT INTO completion (pillar_id, type, text, done_at) VALUES (?, 'goal', ?, ?)", [
       goal.pillar,
@@ -82,11 +83,12 @@ export function finishGoal(db: Db, goal: FinishedGoal): Promise<void> {
       goal.doneAt,
     ]);
   });
+  announceSavedChange();
 }
 
 /** Holds the goal again, and removes it from progress along with any feelings. */
-export function undoFinish(db: Db, goal: FinishedGoal): Promise<void> {
-  return inTransaction(db, async () => {
+export async function undoFinish(db: Db, goal: FinishedGoal): Promise<void> {
+  await inTransaction(db, async () => {
     await setStatus(db, goal, 'done', 'held');
     await db.runAsync("DELETE FROM completion WHERE type = 'goal' AND pillar_id = ? AND done_at = ?", [
       goal.pillar,
@@ -94,6 +96,7 @@ export function undoFinish(db: Db, goal: FinishedGoal): Promise<void> {
     ]);
     await checkRoom(db);
   });
+  announceSavedChange();
 }
 
 const feelingColumn: Record<FeelingTime, string> = { during: 'felt_during', after: 'felt_after' };

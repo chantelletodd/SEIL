@@ -5,3 +5,9 @@ export const feelings = {
 } as const;
 
 export type FeelingTime = keyof typeof feelings;
+
+/** For example "nervous while doing it, proud afterwards", or null if nothing was chosen. */
+export function feltWords(during: string | null, after: string | null): string | null {
+  const parts = [during && `${during.toLowerCase()} while doing it`, after && `${after.toLowerCase()} afterwards`];
+  return parts.filter(Boolean).join(', ') || null;
+}

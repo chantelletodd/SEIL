@@ -191,7 +191,7 @@ describe('crystal screen', () => {
     await openApp('/crystal/bloodstone');
     await screen.findByText('Pick a tiny win');
     await tap(water.text);
-    expect(await screen.findByText('Nicely done. Saved for Physical Health.')).toBeVisible();
+    expect(await screen.findByText('Nicely done. Saved to your Physical Health progress.')).toBeVisible();
     expect(box(water.text)).toBeChecked();
     await fireEvent.press(box(water.text)); // the second half of a double tap
     expect(box(water.text)).toBeChecked();

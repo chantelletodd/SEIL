@@ -5,8 +5,8 @@ import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { colors, maxContentWidth, spacing } from '@/theme';
 
-/** Plum background with a soft glow at the top, and scrolling content. */
-export function Screen({ children }: { children: ReactNode }) {
+/** Plum background with a soft glow at the top, and scrolling content. An overlay stays put above it. */
+export function Screen({ children, overlay }: { children: ReactNode; overlay?: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
     <View style={styles.screen}>
@@ -16,6 +16,7 @@ export function Screen({ children }: { children: ReactNode }) {
         contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing.xl }]}>
         {children}
       </ScrollView>
+      {overlay}
     </View>
   );
 }

@@ -101,7 +101,7 @@ export function HabitCard({ focus }: { focus: readonly CrystalId[] }) {
               <Heading aria-level={2} style={styles.title}>Nicely done</Heading>
               <Body style={styles.done}>{habit.text}</Body>
               <Body style={styles.muted}>
-                {lasting ? `Saved for ${crystal.area}.` : 'This page can’t save, so it goes when you close Séil.'}
+                {lasting ? `Saved to your ${crystal.area} progress.` : 'This page can’t save, so it goes when you close Séil.'}
               </Body>
             </>
           ) : (
@@ -119,6 +119,13 @@ export function HabitCard({ focus }: { focus: readonly CrystalId[] }) {
           onPress={() => guard('card', () => (confirmed ? moveTo(shown) : void save(true)))}
           style={styles.main}
         />
+        {confirmed && (
+          <Button
+            look="outline"
+            label="See it in progress"
+            onPress={() => router.push({ pathname: '/area/[id]', params: { id: crystal.id } })}
+          />
+        )}
         {confirmed ? (
           <Button
             look="link"

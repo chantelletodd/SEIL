@@ -2,6 +2,7 @@ import { isCrystalId } from '@/content/crystals';
 import type { Habit } from '@/content/habits';
 import { startOfDay } from '@/state/day';
 
+import { announceSavedChange } from './changes';
 import type { Db } from './schema';
 
 const since = (now: Date) => startOfDay(now).toISOString();
@@ -25,6 +26,7 @@ export async function saveHabitDone(db: Db, { pillar, text }: Habit, now: Date):
      )`,
     [pillar, text, now.toISOString(), pillar, text, since(now)],
   );
+  announceSavedChange();
 }
 
 /** Takes back a habit done today. Earlier days are never touched. */
@@ -33,4 +35,5 @@ export async function undoHabitDone(db: Db, { pillar, text }: Habit, now: Date):
     "DELETE FROM completion WHERE type = 'habit' AND pillar_id = ? AND text = ? AND done_at >= ?",
     [pillar, text, since(now)],
   );
+  announceSavedChange();
 }

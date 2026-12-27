@@ -7,6 +7,7 @@ import { Crystal } from '@/components/Crystal';
 import { Body } from '@/components/Text';
 import { Tip } from '@/components/Tip';
 import { crystals, type CrystalContent, type CrystalId } from '@/content/crystals';
+import { useProgress } from '@/db/ProgressProvider';
 import { useWelcome } from '@/db/WelcomeProvider';
 import { colors, fonts, maxContentWidth, radius, shadows, spacing } from '@/theme';
 
@@ -38,6 +39,7 @@ const byId = new Map(crystals.map((crystal) => [crystal.id, crystal]));
 /** The chosen crystals together in a ring and the rest on a shelf, or all seven when none are chosen. */
 export function Altar({ focus }: { focus: readonly CrystalId[] }) {
   const window = useWindowDimensions();
+  const { lightOf } = useProgress();
   const width = Math.min(window.width, maxContentWidth) - spacing.lg * 2;
   const chosen = focus.flatMap((id) => byId.get(id) ?? []);
   const others = crystals.filter((crystal) => !focus.includes(crystal.id));
@@ -56,7 +58,7 @@ export function Altar({ focus }: { focus: readonly CrystalId[] }) {
               key={crystal.id}
               crystal={crystal}
               style={[styles.shelfItem, { width: chosen.length === 3 ? '25%' : '33%' }]}>
-              <Crystal color={crystal.color} fleck={crystal.fleck} size={30} />
+              <Crystal color={crystal.color} fleck={crystal.fleck} size={30} light={lightOf(crystal.id)} />
               <Body style={styles.stone}>{crystal.stone}</Body>
             </OpenCrystal>
           ))}
@@ -81,6 +83,7 @@ function Ring({ layout, width, shown, size, spot, glow }: RingProps) {
   const stageWidth = MOCKUP_WIDTH * squeeze;
   const { ring, height, spots, tip } = layout;
   const { tipShown, closeTip } = useWelcome();
+  const { lightOf } = useProgress();
   const circle = { cx: stageWidth / 2, cy: ring.y, fill: 'none', stroke: colors.ring, strokeWidth: 1 };
   return (
     <View style={{ width: stageWidth, height, alignSelf: 'center' }}>
@@ -96,7 +99,7 @@ function Ring({ layout, width, shown, size, spot, glow }: RingProps) {
             crystal={crystal}
             inFocus={glow > 0}
             style={[styles.spot, { left: x * squeeze, top: y, width: spot[0] * squeeze, minHeight: spot[1] }]}>
-            <Crystal color={crystal.color} fleck={crystal.fleck} size={size} glow={glow} />
+            <Crystal color={crystal.color} fleck={crystal.fleck} size={size} glow={glow} light={lightOf(crystal.id)} />
             <Body style={styles.stone}>{crystal.stone}</Body>
             <Body style={styles.area}>{crystal.area}</Body>
           </OpenCrystal>

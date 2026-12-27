@@ -9,6 +9,9 @@ const rows: readonly { label: string; href: Href }[] = [
   { label: 'Your journal', href: '/journal' },
   { label: 'Locked entries', href: '/locked' },
   { label: 'Save a copy of my data', href: '/copy' },
+  { label: 'How Séil works', href: '/guide' },
+  { label: 'Privacy', href: '/privacy' },
+  { label: 'Delete all my data', href: '/delete' },
 ];
 
 export default function YouScreen() {

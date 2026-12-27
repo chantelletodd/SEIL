@@ -12,6 +12,7 @@ import { PearlCard } from '@/components/PearlCard';
 import { Screen } from '@/components/Screen';
 import { Body, Heading } from '@/components/Text';
 import { crystalIds, crystals, type CrystalContent } from '@/content/crystals';
+import { useProgress } from '@/db/ProgressProvider';
 import { useDraft } from '@/state/DraftsProvider';
 import { useOneThing } from '@/state/OneThingProvider';
 import { colors, spacing } from '@/theme';
@@ -32,6 +33,7 @@ function CrystalScreen({ crystal }: { crystal: CrystalContent }) {
   const [draft, setDraft] = useDraft(crystal.id);
   const [choosing, setChoosing] = useState(false);
   const { clearAdded } = useOneThing();
+  const { lightOf } = useProgress();
   // The "Added" note is only for the first look.
   useEffect(() => clearAdded, [clearAdded]);
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
@@ -57,7 +59,7 @@ function CrystalScreen({ crystal }: { crystal: CrystalContent }) {
         <Body style={styles.name}>{crystal.stone} · {crystal.area}</Body>
       </View>
       <View style={styles.crystal}>
-        <Crystal color={crystal.color} size={145} glow={0.85} face={crystal.pale ? colors.background : colors.text} />
+        <Crystal color={crystal.color} size={145} glow={0.85} light={lightOf(crystal.id)} face={crystal.pale ? colors.background : colors.text} />
         <Heading style={styles.hello}>How are you, really?</Heading>
       </View>
       <JournalCard crystal={crystal} onNeedPasscode={() => setChoosing(true)} />

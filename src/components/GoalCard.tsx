@@ -88,7 +88,7 @@ export function GoalCard({ header, firstChoice }: { header: ReactNode; firstChoi
           <Heading aria-level={2} style={styles.title}>Goal complete</Heading>
           <Body style={styles.done}>{done.text}</Body>
           <Body style={styles.muted}>
-            {lasting ? `Saved for ${crystal.area}.` : 'This page can’t save, so it goes when you close Séil.'}
+            {lasting ? `Saved to your ${crystal.area} progress.` : 'This page can’t save, so it goes when you close Séil.'}
           </Body>
         </View>
         <View style={styles.line} />
@@ -112,6 +112,11 @@ export function GoalCard({ header, firstChoice }: { header: ReactNode; firstChoi
         <Body style={styles.small}>Only you can see this.</Body>
         {problem}
         {carryOn}
+        <Button
+          look="outline"
+          label="See it in progress"
+          onPress={() => router.push({ pathname: '/area/[id]', params: { id: crystal.id } })}
+        />
         {undoLink}
       </PearlCard>
     );

@@ -64,7 +64,7 @@ export function HabitList({ crystal }: { crystal: CrystalContent }) {
         {justAdded && <Body style={styles.note}>Added. This one is yours.</Body>}
         {confirmed && (
           <Body style={styles.note}>
-            Nicely done. {lasting ? `Saved for ${crystal.area}.` : 'This page can’t save, so it goes when you close Séil.'}
+            Nicely done. {lasting ? `Saved to your ${crystal.area} progress.` : 'This page can’t save, so it goes when you close Séil.'}
           </Body>
         )}
       </View>

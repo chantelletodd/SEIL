@@ -48,6 +48,10 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - A new kind of saved data must also go into the copy people can save, in `src/db/copy.ts`.
 - Read and change the focus crystals through `useFocus()`, never straight from the database.
 - Read and change habits through `useHabits()` and goals through `useGoals()` in the same way.
+- Read crystal light and past activity through `useProgress()`. Never show the number behind the light.
+- After saving or removing a habit, finished goal or journal entry, call `announceSavedChange()`, or the light goes stale.
+- `deleteEverything()` empties every table, so new tables are covered. Anything saved outside the database is not.
+- The two-week check-in is noted as soon as it shows, so ignoring it counts as keeping the same crystals.
 - Each crystal holds one goal at a time. Run several changes together with `inTransaction()`.
 - Someone's own habit points to the suggestion it replaces by its text, so rewording a suggestion in `crystals.ts` needs a migration.
 - A day runs from 4am to 4am on the phone's clock. Use `src/state/day.ts`, never midnight.

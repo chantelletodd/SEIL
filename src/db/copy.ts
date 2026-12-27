@@ -1,4 +1,5 @@
 import { crystals } from '@/content/crystals';
+import { feltWords } from '@/content/feelings';
 import { longDate } from '@/state/dates';
 
 import { loadFocus } from './focus';
@@ -48,11 +49,8 @@ export async function buildCopy(db: Db, { includeLocked }: { includeLocked: bool
   const entries = [...open, ...locked].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   const felt = (item: Done) => {
-    const words = [
-      item.felt_during && `${item.felt_during.toLowerCase()} while doing it`,
-      item.felt_after && `${item.felt_after.toLowerCase()} afterwards`,
-    ].filter(Boolean);
-    return words.length > 0 ? ` (felt ${words.join(', ')})` : '';
+    const words = feltWords(item.felt_during, item.felt_after);
+    return words ? ` (felt ${words})` : '';
   };
 
   return [

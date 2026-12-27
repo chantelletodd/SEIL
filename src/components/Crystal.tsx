@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import Svg, { Circle, Defs, Ellipse, Path, Polygon, RadialGradient, Stop } from 'react-native-svg';
 
+import type { Light } from '@/db/progress';
 import { colors } from '@/theme';
 
 type CrystalProps = {
@@ -10,8 +11,8 @@ type CrystalProps = {
   size: number;
   /** How strong the glow is, from 0 (none) to 1. */
   glow?: number;
-  /** How many groups of sparkles to show as a crystal grows. Never show the count as a number. */
-  sparkles?: 0 | 1 | 2 | 3;
+  /** How far it has grown: a glow, then sparkles. Never show this as a number. */
+  light?: Light;
   /** Colour of a small smiling face. Takes the place of the flecks. */
   face?: string;
 };
@@ -22,10 +23,15 @@ const SPARKLES = [
   'M60 -3 l1.68 4.32 4.32 1.68 -4.32 1.68 -1.68 4.32 -1.68 -4.32 -4.32 -1.68 4.32 -1.68z M-4 47 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z',
 ];
 
+const GROWN_GLOW = 0.6;
+
 /** A decorative stone. Screen readers skip it, so always put its name in nearby text or a label. */
-export function Crystal({ color, fleck, size, glow = 0, sparkles = 0, face }: CrystalProps) {
+export function Crystal({ color, fleck, size, glow: givenGlow = 0, light = 0, face }: CrystalProps) {
   const id = `crystal${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const scale = size / 80;
+  const glow = Math.max(givenGlow, light > 0 ? GROWN_GLOW : 0);
+  // Two sparkles arrive together first, then the last group.
+  const sparkles = light > 1 ? light : 0;
 
   return (
     <Svg width={84 * scale} height={104 * scale} viewBox="-12 -12 84 104" aria-hidden>

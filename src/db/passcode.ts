@@ -1,3 +1,4 @@
+import { announceSavedChange } from './changes';
 import type { Db } from './schema';
 import { inTransaction } from './transaction';
 
@@ -40,9 +41,10 @@ export async function checkPasscode(db: Db, code: string): Promise<boolean> {
 }
 
 /** For a forgotten passcode: deletes every locked entry along with it. This can't be undone. */
-export function startAgain(db: Db): Promise<void> {
-  return inTransaction(db, async () => {
+export async function startAgain(db: Db): Promise<void> {
+  await inTransaction(db, async () => {
     await db.runAsync('DELETE FROM journal_entry WHERE locked = 1');
     await db.runAsync('UPDATE settings SET passcode = NULL WHERE id = 1');
   });
+  announceSavedChange();
 }
