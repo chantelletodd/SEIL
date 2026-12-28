@@ -1,4 +1,4 @@
-# Séil
+# Seil
 
 A calm wellbeing app: choose up to three crystals, do one small thing, feel fine coming back.
 
@@ -8,7 +8,8 @@ A calm wellbeing app: choose up to three crystals, do one small thing, feel fine
 ## Release
 - Ships as an installable web app (PWA) first. Native apps may follow from the same code.
 - **No native-only libraries.** Anything added must work in a phone browser, including Safari on iPhone.
-- The manifest, app icon and offline support are week 9 work. Hosting is EAS Hosting.
+- Hosting is EAS Hosting. Never change the web address once people use it: saved data is tied to it.
+- The name lives in `app.json`. Use `appName` from `src/content/app.ts`, never the name itself. It is said “sail”.
 - All data stays on the device. No accounts, sync or payments in this version.
 
 ## Stack
@@ -20,7 +21,7 @@ Add packages with `npx expo install <name>` so versions match the SDK. Expo chan
 - `npm start`: run in the browser
 - `npm run phone`: run so a phone on the same Wi-Fi can open it
 - `npm run typecheck`, `npm test`, `npx expo-doctor`: run all three before calling work done
-- `npm run build:web`: build into `dist/`
+- `npm run build:web`: build into `dist/`, then `scripts/make-installable.mjs` adds the manifest and the offline worker, `sw.js`. A plain `expo export` leaves them out.
 - Publish to https://seil.expo.app: `npm run build:web`, then `npx eas-cli@latest deploy --prod`. Only when asked. Then compare the live page for a changed screen with its file in `dist/`, such as `/locked` with `dist/locked.html`. Twice, a new version only appeared after publishing again, so repeat the deploy if the old one is still there after two minutes.
 
 Also check visual changes in a browser at 390×844 against the mockup. Passing tests do not show missing styles.
@@ -36,12 +37,21 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - In tests that open the app, `findBy` waits in pretend time. For real background work, such as checking a passcode, use `waitForReal()`. Change the date mid-test with `jest.setSystemTime()`, not `setTime()`.
 - Tests live in `src/__tests__/`, never in `src/app/`, where files become routes.
 
+## Offline and updates
+- `sw.js` keeps the built files on the device. It is off while developing.
+- The host replies 429 (too many requests) to anyone asking for a lot of files quickly, us included. Keep the offline list short, and test the live site gently: one browser at a time.
+- A new version shows after Seil is fully closed and opened again. Never make it swap sooner: unsaved words would be lost.
+- When comparing the live site with `dist/`, use `curl` or a new browser profile. A browser that has been there before shows its kept copy.
+- To change the icon, edit `assets/icon.svg` and make the PNGs in `public/` and `assets/favicon.png` again.
+- Use `usePlace()` to tell the home screen app from a phone browser.
+
 ## Saved data
 - All database code stays in `src/db/`. Screens call its functions and never write SQL.
+- When saving, get the database from `databaseForSaving()`, which waits if it is still opening. Never skip a save because it is not ready yet.
 - Use only async SQLite calls. The `*Sync` ones need headers that iPhone Safari does not support.
 - To change the tables, add a new entry to `migrations`. Never edit a released one.
 - Saving needs https or localhost, so it does not work at the `http://192...` address.
-- Saving works on iPhone (tested 24 December 2026). The home screen app and Safari keep separate data, so people should add Séil to their home screen before they start using it.
+- Saving works on iPhone (tested 24 December 2026), and so does offline use (tested 28 December 2026). The home screen app and Safari keep separate data, so people should add Seil to their home screen before they start using it.
 - Only one tab can use the database. `DatabaseNotice` handles the second one.
 - Journal entries go through `useJournal()`. Unsaved words wait in `DraftsProvider`, in memory only.
 - Load locked entries only after the passcode is checked, and drop them when the screen closes or the app is put away. Never show their words anywhere else.

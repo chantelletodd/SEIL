@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { appName } from '@/content/app';
 import type { CrystalContent } from '@/content/crystals';
 import type { Entry } from '@/db/journal';
 import { useJournal } from '@/db/JournalProvider';
@@ -69,7 +70,7 @@ export function JournalCard({ crystal, onNeedPasscode }: JournalCardProps) {
 
   let message = '';
   if (confirmed) {
-    if (!lasting) message = 'Kept until you close Séil. This page can’t save.';
+    if (!lasting) message = `Kept until you close ${appName}. This page can’t save.`;
     else message = confirmed.locked ? 'Tucked away, just for you.' : 'Saved to your journal.';
   }
 
@@ -92,7 +93,7 @@ export function JournalCard({ crystal, onNeedPasscode }: JournalCardProps) {
         style={styles.input}
       />
       <Body style={styles.note}>
-        {lasting ? 'Your journal stays on this device.' : 'This page can’t save, so your words go when you close Séil.'}
+        {lasting ? 'Your journal stays on this device.' : `This page can’t save, so your words go when you close ${appName}.`}
       </Body>
       {lasting && (
         <Pressable

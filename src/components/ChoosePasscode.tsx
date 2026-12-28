@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { appName } from '@/content/app';
 import { useJournal } from '@/db/JournalProvider';
 import { colors, spacing } from '@/theme';
 
@@ -44,7 +45,7 @@ export function ChoosePasscode({ onDone, onCancel }: { onDone: () => void; onCan
           This hides locked entries from someone holding your phone. It isn’t strong security.
         </Body>
         <Body style={styles.note}>
-          Séil can’t look up a forgotten passcode. You would need to start again, which deletes your locked entries.
+          {appName} can’t look up a forgotten passcode. You would need to start again, which deletes your locked entries.
         </Body>
       </View>
     </View>

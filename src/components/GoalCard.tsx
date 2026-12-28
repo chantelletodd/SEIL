@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { appName } from '@/content/app';
 import { crystals, type CrystalContent, type CrystalId } from '@/content/crystals';
 import { feelings, type FeelingTime } from '@/content/feelings';
 import { maxGoals, type FinishedGoal, type Goal } from '@/db/goals';
@@ -88,7 +89,7 @@ export function GoalCard({ header, firstChoice }: { header: ReactNode; firstChoi
           <Heading aria-level={2} style={styles.title}>Goal complete</Heading>
           <Body style={styles.done}>{done.text}</Body>
           <Body style={styles.muted}>
-            {lasting ? `Saved to your ${crystal.area} progress.` : 'This page can’t save, so it goes when you close Séil.'}
+            {lasting ? `Saved to your ${crystal.area} progress.` : `This page can’t save, so it goes when you close ${appName}.`}
           </Body>
         </View>
         <View style={styles.line} />

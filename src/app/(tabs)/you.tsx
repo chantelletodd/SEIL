@@ -3,24 +3,29 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { Body, Heading } from '@/components/Text';
+import { appName } from '@/content/app';
+import { usePlace } from '@/state/installed';
 import { colors, fonts, radius, shadows, spacing } from '@/theme';
 
 const rows: readonly { label: string; href: Href }[] = [
   { label: 'Your journal', href: '/journal' },
   { label: 'Locked entries', href: '/locked' },
   { label: 'Save a copy of my data', href: '/copy' },
-  { label: 'How Séil works', href: '/guide' },
+  { label: `How ${appName} works`, href: '/guide' },
+  { label: 'Add to your home screen', href: '/install' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Delete all my data', href: '/delete' },
 ];
 
 export default function YouScreen() {
   const router = useRouter();
+  const installed = usePlace() === 'home-screen';
+  const shown = rows.filter(({ href }) => !(installed && href === '/install'));
   return (
     <Screen>
       <Heading style={styles.title}>You</Heading>
       <View style={styles.list}>
-        {rows.map(({ label, href }) => (
+        {shown.map(({ label, href }) => (
           <Pressable key={label} role="link" aria-label={label} onPress={() => router.push(href)} style={styles.row}>
             <Body style={styles.label}>{label}</Body>
             <Body style={styles.arrow}>›</Body>

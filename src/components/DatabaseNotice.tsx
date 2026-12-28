@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { appName } from '@/content/app';
 import { useDatabase } from '@/db/DatabaseProvider';
 import { colors, spacing } from '@/theme';
 
@@ -9,12 +10,12 @@ import { Body, Heading } from './Text';
 
 const messages = {
   waiting: {
-    title: 'Séil is open in another tab',
+    title: `${appName} is open in another tab`,
     body: 'Close the other one and this page will carry on by itself.',
   },
   failed: {
     title: 'Your saved things didn’t open',
-    body: 'Close Séil and open it again. If you’re in a private window, try a normal one.',
+    body: `Close ${appName} and open it again. If you’re in a private window, try a normal one.`,
   },
 };
 

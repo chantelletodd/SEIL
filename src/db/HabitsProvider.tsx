@@ -7,6 +7,7 @@ import { dayNumber, startOfNextDay } from '@/state/day';
 import { loadHabitsDone, saveHabitDone, undoHabitDone } from './completions';
 import { useDatabase } from './DatabaseProvider';
 import { loadOwnHabits, removeOwnHabit, saveOwnHabit } from './ownHabits';
+import { databaseForSaving } from './open';
 
 type Habits = {
   /** Changes at 4am. */
@@ -71,7 +72,8 @@ export function HabitsProvider({ children }: { children: ReactNode }) {
 
   const setDone = async (habit: Habit, done: boolean) => {
     const now = new Date();
-    if (db) await (done ? saveHabitDone : undoHabitDone)(db, habit, now);
+    const saveTo = await databaseForSaving();
+    if (saveTo) await (done ? saveHabitDone : undoHabitDone)(saveTo, habit, now);
     const savedOn = dayNumber(now);
     setToday((before) => {
       const next = new Set(before?.day === savedOn ? before.keys : []);
@@ -84,11 +86,13 @@ export function HabitsProvider({ children }: { children: ReactNode }) {
   const others = (habits: readonly OwnHabit[] | null, { pillar, replaces }: OwnHabit) =>
     (habits ?? []).filter((each) => each.pillar !== pillar || each.replaces !== replaces);
   const saveOwn = async (habit: OwnHabit) => {
-    if (db) await saveOwnHabit(db, habit);
+    const saveTo = await databaseForSaving();
+    if (saveTo) await saveOwnHabit(saveTo, habit);
     setOwn((habits) => [...others(habits, habit), habit]);
   };
   const removeOwn = async (habit: OwnHabit) => {
-    if (db) await removeOwnHabit(db, habit);
+    const saveTo = await databaseForSaving();
+    if (saveTo) await removeOwnHabit(saveTo, habit);
     setOwn((habits) => others(habits, habit));
   };
 

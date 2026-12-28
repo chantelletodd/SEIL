@@ -5,6 +5,7 @@ import { NunitoSans_700Bold } from '@expo-google-fonts/nunito-sans/700Bold';
 import { useFonts } from 'expo-font';
 import { Slot } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { DatabaseNotice } from '@/components/DatabaseNotice';
@@ -16,6 +17,7 @@ import { JournalProvider } from '@/db/JournalProvider';
 import { ProgressProvider } from '@/db/ProgressProvider';
 import { WelcomeProvider } from '@/db/WelcomeProvider';
 import { DraftsProvider } from '@/state/DraftsProvider';
+import { startOffline } from '@/state/offline';
 import { OneThingProvider } from '@/state/OneThingProvider';
 
 export default function RootLayout() {
@@ -25,6 +27,8 @@ export default function RootLayout() {
     NunitoSans_600SemiBold,
     NunitoSans_700Bold,
   });
+
+  useEffect(startOffline, []);
 
   // If a font fails, carry on with the system font.
   if (!loaded && !error) return null;

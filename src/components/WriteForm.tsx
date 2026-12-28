@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { appName } from '@/content/app';
 import { colors, fonts, spacing } from '@/theme';
 
 import { Button } from './Button';
@@ -59,7 +60,7 @@ export function WriteForm(props: WriteFormProps) {
         </View>
         {props.children}
         {props.failed && <Body role="alert">That didn’t save. Please try again.</Body>}
-        {!props.lasting && <Body style={styles.quiet}>This page can’t save, so it goes when you close Séil.</Body>}
+        {!props.lasting && <Body style={styles.quiet}>This page can’t save, so it goes when you close {appName}.</Body>}
         <Button label={props.missing ?? 'Make it mine'} disabled={props.missing !== null} onPress={props.onSave} />
       </View>
     </Screen>

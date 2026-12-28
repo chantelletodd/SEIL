@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { appName } from '@/content/app';
 import type { CrystalId } from '@/content/crystals';
 import { habitKey, habitsInOrder } from '@/content/habits';
 import { useHabits } from '@/db/HabitsProvider';
@@ -101,7 +102,7 @@ export function HabitCard({ focus }: { focus: readonly CrystalId[] }) {
               <Heading aria-level={2} style={styles.title}>Nicely done</Heading>
               <Body style={styles.done}>{habit.text}</Body>
               <Body style={styles.muted}>
-                {lasting ? `Saved to your ${crystal.area} progress.` : 'This page can’t save, so it goes when you close Séil.'}
+                {lasting ? `Saved to your ${crystal.area} progress.` : `This page can’t save, so it goes when you close ${appName}.`}
               </Body>
             </>
           ) : (

@@ -50,3 +50,11 @@ const shared = globalThis as { __seilDatabase?: OpenDatabase };
 export function openDatabase(): OpenDatabase {
   return (shared.__seilDatabase ??= open());
 }
+
+/**
+ * The database to save to, waiting if it is still opening, or null when this page can't save.
+ * Use this for every change, so a quick tap just after opening isn't lost.
+ */
+export async function databaseForSaving(): Promise<Db | null> {
+  return canSave() ? openDatabase().db : null;
+}

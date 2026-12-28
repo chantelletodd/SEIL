@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { appName } from '@/content/app';
 import type { CrystalContent } from '@/content/crystals';
 import { maxGoals } from '@/db/goals';
 import { useGoals } from '@/db/GoalsProvider';
@@ -33,7 +34,7 @@ export function GoalOffer({ crystal }: { crystal: CrystalContent }) {
   if (held) {
     lead = 'Your goal';
     title = held.text;
-    if (taken) note = lasting ? 'It’s yours, at your own pace.' : 'This page can’t save, so it goes when you close Séil.';
+    if (taken) note = lasting ? 'It’s yours, at your own pace.' : `This page can’t save, so it goes when you close ${appName}.`;
     if (added?.kind === 'goal' && added.pillar === crystal.id) note = 'Added. This one is yours.';
   } else if (finishedToday(suggestion)) {
     lead = 'You finished this one today';

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/Button';
 import { SubScreen } from '@/components/SubScreen';
 import { Body } from '@/components/Text';
+import { appName } from '@/content/app';
 import { useDatabase } from '@/db/DatabaseProvider';
 import { deleteEverything } from '@/db/deleteEverything';
 import { restart } from '@/state/restart';
@@ -55,7 +56,7 @@ export default function DeleteScreen() {
       ) : (
         <>
           <Body>
-            This removes your focus, habits, goals, journal, locked entries and passcode from this device. Séil will open
+            This removes your focus, habits, goals, journal, locked entries and passcode from this device. {appName} will open
             as if for the first time.
           </Body>
           <Body>This can’t be undone. If you might want your words later, save a copy first.</Body>

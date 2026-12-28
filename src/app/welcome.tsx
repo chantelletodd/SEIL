@@ -6,14 +6,17 @@ import { Button } from '@/components/Button';
 import { CrystalPicker } from '@/components/CrystalPicker';
 import { Screen } from '@/components/Screen';
 import { Body, Heading } from '@/components/Text';
+import { appName } from '@/content/app';
 import type { CrystalId } from '@/content/crystals';
 import { chooseFocus, welcomeCards } from '@/content/welcome';
 import { useFocus } from '@/db/FocusProvider';
 import { useWelcome } from '@/db/WelcomeProvider';
+import { usePlace } from '@/state/installed';
 import { colors, spacing } from '@/theme';
 
 export default function WelcomeScreen() {
   const router = useRouter();
+  const inPhoneBrowser = usePlace() === 'phone-browser';
   const { focus, changeFocus } = useFocus();
   const { finishWelcome } = useWelcome();
   const [step, setStep] = useState(0);
@@ -53,6 +56,9 @@ export default function WelcomeScreen() {
         <Heading style={styles.center}>{card.title}</Heading>
         <Body style={[styles.center, styles.intro]}>{card.body}</Body>
         {choosing && <CrystalPicker picks={draft ?? focus ?? []} onChange={setDraft} failed={failed} />}
+        {step === 0 && inPhoneBrowser && (
+          <Button look="link" label={`Add ${appName} to your home screen first`} onPress={() => router.push('/install')} />
+        )}
       </View>
       <Button label={last ? 'Go to my altar' : 'Continue'} onPress={next} />
       <Button look="link" label="Skip" onPress={() => finish(false)} style={styles.skip} />

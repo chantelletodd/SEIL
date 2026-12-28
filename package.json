@@ -9,7 +9,7 @@
   "scripts": {
     "start": "expo start --web",
     "phone": "expo start --web --lan",
-    "build:web": "expo export -p web",
+    "build:web": "expo export -p web && node scripts/make-installable.mjs",
     "typecheck": "tsc --noEmit",
     "test": "jest"
   },
@@ -41,6 +41,7 @@
     "@types/react": "~19.3.0",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.18",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "workbox-build": "7.4.1"
   }
 }

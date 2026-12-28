@@ -8,13 +8,21 @@ import { Button } from './Button';
 import { Screen } from './Screen';
 import { Heading } from './Text';
 
-/** A screen opened from You, with a way back to it. */
-export function SubScreen({ title, children }: { title: string; children: ReactNode }) {
+const places = {
+  you: { href: '/you', label: 'Back to You' },
+  welcome: { href: '/welcome', label: 'Back to the welcome' },
+} as const;
+
+type SubScreenProps = { title: string; backTo?: keyof typeof places; children: ReactNode };
+
+/** A screen opened from You, or from the welcome, with a way back to it. */
+export function SubScreen({ title, backTo = 'you', children }: SubScreenProps) {
   const router = useRouter();
+  const { href, label } = places[backTo];
   return (
     <Screen>
       <View style={styles.page}>
-        <Button look="quiet" label="Back" aria-label="Back to You" onPress={() => router.dismissTo('/you')} style={styles.back} />
+        <Button look="quiet" label="Back" aria-label={label} onPress={() => router.dismissTo(href)} style={styles.back} />
         <Heading>{title}</Heading>
         {children}
       </View>

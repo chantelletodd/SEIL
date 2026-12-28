@@ -1,6 +1,7 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
+import { appLine, appName } from '@/content/app';
 import { colors } from '@/theme';
 
 // The page around the app on web. viewport-fit=cover lets us see the iPhone's safe areas.
@@ -11,7 +12,12 @@ export default function Root({ children }: PropsWithChildren) {
     <html lang="en" {...htmlAttributes}>
       <head>
         <meta charSet="utf-8" />
-        <title>Séil</title>
+        <title>{`${appName}: ${appLine.charAt(0).toLowerCase()}${appLine.slice(1)}`}</title>
+        <meta name="description" content={`${appLine}. Choose up to three crystals and do one small thing. No streaks, nothing to catch up on.`} />
+        {/* scripts/make-installable.mjs writes the manifest after each build. */}
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content={appName} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content={colors.background} />
         <ScrollViewStyleReset />

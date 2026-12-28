@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="sky" cx="0.5" cy="0.1" r="0.95">
+      <stop offset="0" stop-color="#221A2C"/>
+      <stop offset="1" stop-color="#120E19"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#9B72CF" stop-opacity="0.25"/>
+      <stop offset="0.6" stop-color="#9B72CF" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#9B72CF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <!-- The stone from src/components/Crystal.tsx, brighter so it stands out when small.
+       It stays inside the middle 80%, as Android may crop the rest. -->
+  <g transform="translate(256 256) scale(4.7) translate(-30 -40)">
+    <ellipse cx="30" cy="40" rx="50" ry="54" fill="url(#glow)"/>
+    <polygon points="30,2 54,22 50,66 30,78 10,66 6,22" fill="#A77DE0"/>
+    <polygon points="30,2 54,22 30,30 6,22" fill="#FFFFFF" opacity="0.55"/>
+    <polygon points="6,22 30,30 30,78 10,66" fill="#FFFFFF" opacity="0.12"/>
+    <polygon points="30,30 54,22 50,66 30,78" fill="#000000" opacity="0.2"/>
+  </g>
+</svg>

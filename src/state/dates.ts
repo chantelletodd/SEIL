@@ -16,7 +16,7 @@ export function roughly(iso: string, now = new Date()): string {
   const ago = dayNumber(now) - dayNumber(then);
   if (ago <= 0) return 'Today';
   if (ago === 1) return 'Yesterday';
-  // From the start of that day in Séil, so 1am still belongs to the evening before.
+  // From the start of that day in Seil, so 1am still belongs to the evening before.
   const day = startOfDay(then);
   if (ago < 7) return day.toLocaleDateString('en-GB', { weekday: 'long' });
   if (ago < 14) return 'Last week';

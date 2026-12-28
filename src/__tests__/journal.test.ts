@@ -63,7 +63,7 @@ describe('a copy', () => {
     await finishGoal(db, goal);
     await saveFeeling(db, goal, 'during', 'Nervous');
     await saveFeeling(db, goal, 'after', 'Proud');
-    expect(await buildCopy(db, { includeLocked: true }, now)).toBe(`Your copy from Séil, Monday 15 February 2027
+    expect(await buildCopy(db, { includeLocked: true }, now)).toBe(`Your copy from Seil, Monday 15 February 2027
 
 FOCUS CRYSTALS
 

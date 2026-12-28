@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { databaseForSaving } from './open';
 
 import { buildCopy } from './copy';
 import { useDatabase } from './DatabaseProvider';
@@ -49,37 +50,38 @@ export function JournalProvider({ children }: { children: ReactNode }) {
     };
   }, [db]);
 
-  const needDb = (): Db => {
-    if (!db) throw new Error('This page can’t reach saved data');
-    return db;
+  const needDb = async (): Promise<Db> => {
+    const database = await databaseForSaving();
+    if (!database) throw new Error('This page can’t reach saved data');
+    return database;
   };
 
   const value: Journal = {
     lasting,
     passcodeSet: lasting ? passcode : false,
     save: async (entry) => {
-      if (lasting) await saveEntry(needDb(), entry);
+      if (lasting) await saveEntry(await needDb(), entry);
       else setUnsaved((entries) => [entry, ...entries].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
     },
     remove: async (entry) => {
-      if (lasting) await deleteEntry(needDb(), entry);
+      if (lasting) await deleteEntry(await needDb(), entry);
       else setUnsaved((entries) => entries.filter((each) => each.createdAt !== entry.createdAt));
     },
-    loadOpen: async () => (lasting ? loadEntries(needDb(), { locked: false }) : [...unsaved]),
+    loadOpen: async () => (lasting ? loadEntries(await needDb(), { locked: false }) : [...unsaved]),
     unlock: async (code) =>
-      (await checkPasscode(needDb(), code)) ? loadEntries(needDb(), { locked: true }) : null,
+      (await checkPasscode(await needDb(), code)) ? loadEntries(await needDb(), { locked: true }) : null,
     choosePasscode: async (code) => {
-      await savePasscode(needDb(), code);
+      await savePasscode(await needDb(), code);
       setPasscode(true);
     },
     startAgain: async () => {
-      await startAgain(needDb());
+      await startAgain(await needDb());
       setPasscode(false);
     },
-    anyLocked: async () => hasLockedEntries(needDb()),
+    anyLocked: async () => hasLockedEntries(await needDb()),
     makeCopy: async (code) => {
-      if (code !== undefined && !(await checkPasscode(needDb(), code))) return null;
-      return buildCopy(needDb(), { includeLocked: code !== undefined }, new Date());
+      if (code !== undefined && !(await checkPasscode(await needDb(), code))) return null;
+      return buildCopy(await needDb(), { includeLocked: code !== undefined }, new Date());
     },
   };
 

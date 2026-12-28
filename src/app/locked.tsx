@@ -7,6 +7,7 @@ import { Keypad } from '@/components/Keypad';
 import { LockIcon } from '@/components/LockIcon';
 import { SubScreen } from '@/components/SubScreen';
 import { Body, Heading } from '@/components/Text';
+import { appName } from '@/content/app';
 import type { Entry } from '@/db/journal';
 import { useJournal } from '@/db/JournalProvider';
 import { colors, spacing } from '@/theme';
@@ -99,7 +100,7 @@ export default function LockedScreen() {
       <View style={styles.middle}>
         <Heading aria-level={2} style={styles.title}>Start again?</Heading>
         <Body style={styles.text}>
-          Séil can’t look up your passcode. Starting again deletes the passcode and every locked entry on this device.
+          {appName} can’t look up your passcode. Starting again deletes the passcode and every locked entry on this device.
           This can’t be undone.
         </Body>
         <Body style={styles.text}>Everything else stays, including the rest of your journal.</Body>

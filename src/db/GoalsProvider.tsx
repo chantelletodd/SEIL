@@ -16,6 +16,7 @@ import {
   type Goal,
 } from './goals';
 import { useHabits } from './HabitsProvider';
+import { databaseForSaving } from './open';
 
 type GoalWords = Pick<Goal, 'pillar' | 'text'>;
 
@@ -91,32 +92,38 @@ export function GoalsProvider({ children }: { children: ReactNode }) {
     finishedToday: (goal) => finished.some(sameWords(goal)),
     hold: async ({ pillar, text }, resting) => {
       const goal = { pillar, text, createdAt: new Date().toISOString() };
-      if (db) await holdGoal(db, goal, resting);
+      const saveTo = await databaseForSaving();
+      if (saveTo) await holdGoal(saveTo, goal, resting);
       change((goals) => [...without(goals, goal, resting), goal]);
     },
     letGo: async (goal) => {
-      if (db) await letGoalGo(db, goal);
+      const saveTo = await databaseForSaving();
+      if (saveTo) await letGoalGo(saveTo, goal);
       change((goals) => without(goals, goal));
     },
     undoLetGo: async (goal) => {
-      if (db) await undoLetGo(db, goal);
+      const saveTo = await databaseForSaving();
+      if (saveTo) await undoLetGo(saveTo, goal);
       change((goals) => [...without(goals, goal), goal]);
     },
     finish: async (goal) => {
       const done = { ...goal, doneAt: new Date().toISOString() };
-      if (db) await finishGoal(db, done);
+      const saveTo = await databaseForSaving();
+      if (saveTo) await finishGoal(saveTo, done);
       change((goals) => without(goals, goal));
       setFinished((goals) => [...goals, goal]);
       return done;
     },
     undoFinish: async (done) => {
-      if (db) await undoFinish(db, done);
+      const saveTo = await databaseForSaving();
+      if (saveTo) await undoFinish(saveTo, done);
       const { doneAt: _, ...goal } = done;
       change((goals) => [...without(goals, goal), goal]);
       setFinished((goals) => goals.filter((each) => !sameWords(goal)(each)));
     },
     feel: async (goal, time, word) => {
-      if (db) await saveFeeling(db, goal, time, word);
+      const saveTo = await databaseForSaving();
+      if (saveTo) await saveFeeling(saveTo, goal, time, word);
     },
   };
 

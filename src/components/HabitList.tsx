@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { appName } from '@/content/app';
 import type { CrystalContent } from '@/content/crystals';
 import { habitsOf, type Habit } from '@/content/habits';
 import { useHabits } from '@/db/HabitsProvider';
@@ -64,7 +65,7 @@ export function HabitList({ crystal }: { crystal: CrystalContent }) {
         {justAdded && <Body style={styles.note}>Added. This one is yours.</Body>}
         {confirmed && (
           <Body style={styles.note}>
-            Nicely done. {lasting ? `Saved to your ${crystal.area} progress.` : 'This page can’t save, so it goes when you close Séil.'}
+            Nicely done. {lasting ? `Saved to your ${crystal.area} progress.` : `This page can’t save, so it goes when you close ${appName}.`}
           </Body>
         )}
       </View>

@@ -1,3 +1,4 @@
+import { appName } from '@/content/app';
 import { crystals } from '@/content/crystals';
 import { feltWords } from '@/content/feelings';
 import { longDate } from '@/state/dates';
@@ -54,7 +55,7 @@ export async function buildCopy(db: Db, { includeLocked }: { includeLocked: bool
   };
 
   return [
-    `Your copy from Séil, ${longDate(now.toISOString())}`,
+    `Your copy from ${appName}, ${longDate(now.toISOString())}`,
     '',
     section('Focus crystals', focus.map((id) => `${stoneOf.get(id)?.stone ?? id} · ${areaOf(id)}`)),
     section('Goals you’re holding', goals.map((goal) => `${goal.text} · ${areaOf(goal.pillar)}`)),

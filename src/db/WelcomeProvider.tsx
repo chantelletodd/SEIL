@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 
 import { useDatabase } from './DatabaseProvider';
 import { loadSettings, saveSettings } from './settings';
+import { databaseForSaving } from './open';
 
 type Welcome = {
   /** Whether this person has been through the welcome, or null while that loads. */
@@ -41,7 +42,8 @@ export function WelcomeProvider({ children }: { children: ReactNode }) {
   const finishWelcome = async ({ showTip }: { showTip: boolean }) => {
     setTipShown(showTip);
     try {
-      if (db) await saveSettings(db, { onboarded: true });
+      const saveTo = await databaseForSaving();
+      if (saveTo) await saveSettings(saveTo, { onboarded: true });
     } catch (error) {
       // Worst case, they see the welcome again next time.
       console.error('Could not save that the welcome is done', error);

@@ -1,4 +1,4 @@
-// A day in Séil runs from 4am to 4am on the phone's own clock, so something done at 1am
+// A day in Seil runs from 4am to 4am on the phone's own clock, so something done at 1am
 // still belongs to that evening.
 const DAY_STARTS_AT = 4;
 

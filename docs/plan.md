@@ -1,4 +1,4 @@
-# Séil: first version build plan
+# Seil: first version build plan
 
 ## Scope
 People can choose up to three crystals, do one small thing, and feel fine coming back.
@@ -89,7 +89,7 @@ export const minTapTarget = 44;
 ```
 
 ## Week-by-week tasks
-Testers get the link in week 9; public launch at the end of March. No app store account needed. Ask testers to add the app to their home screen, which protects saved data from Safari's 7-day clear-out.
+Testers get the link before week 11; public launch at the end of March. No app store account needed. Ask testers to add the app to their home screen, which protects saved data from Safari's 7-day clear-out.
 
 - [x] Week 1, from 4 Jan: project, theme file, fonts, bottom bar. Done when it runs on your phone.
 - [x] Week 2, from 11 Jan: crystal component, content file, database. Publish a first link and check saving works on your iPhone.
@@ -98,8 +98,9 @@ Testers get the link in week 9; public launch at the end of March. No app store 
 - [x] Week 5, from 1 Feb: One thing for habits, confirmation and undo.
 - [x] Week 6, from 8 Feb: goals, limit of three, feelings, your own habits and goals.
 - [x] Week 7, from 15 Feb: journal saving, passcode for private entries, export.
-- [x] Week 8, from 22 Feb: progress screens, two-week check-in, delete all data. Recruit 10 to 15 testers.
-- [ ] Week 9, from 1 Mar: add the manifest, icon and offline support. Send testers the link.
+- [x] Week 8, from 22 Feb: progress screens, two-week check-in, delete all data.
+- [x] Week 9, from 1 Mar: add the manifest, icon and offline support.
+- [ ] Before week 11: settle the name and web address, then find 3 to 5 testers or more and send them the link.
 - [ ] Week 10, from 8 Mar: accessibility pass: screen reader, large text, contrast, tap sizes.
 - [ ] Week 11, from 15 Mar: fix what testers report. Privacy page and portfolio case study.
 - [ ] Week 12, from 22 Mar: screenshots, final checks, share the public link.

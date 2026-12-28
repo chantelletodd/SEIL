@@ -4,6 +4,7 @@ import type { CrystalId } from '@/content/crystals';
 
 import { useDatabase } from './DatabaseProvider';
 import { loadFocus, saveFocus } from './focus';
+import { databaseForSaving } from './open';
 
 type Focus = {
   /** The chosen crystals in order, or null while they load. */
@@ -42,7 +43,8 @@ export function FocusProvider({ children }: { children: ReactNode }) {
 
   const changeFocus = async (ids: readonly CrystalId[]) => {
     if (current && ids.join() === current.join()) return;
-    if (db) await saveFocus(db, ids, new Date().toISOString());
+    const saveTo = await databaseForSaving();
+    if (saveTo) await saveFocus(saveTo, ids, new Date().toISOString());
     setFocus(ids);
   };
 

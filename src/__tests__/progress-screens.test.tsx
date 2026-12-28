@@ -99,7 +99,7 @@ describe('check-in', () => {
 describe('You', () => {
   it('replays the guide and explains privacy', async () => {
     await openApp('/you');
-    await press('How Séil works', 'link');
+    await press('How Seil works', 'link');
     expect(await screen.findByText('No streaks. Nothing to catch up on.')).toBeVisible();
     await press('Back to You');
     await press('Privacy', 'link');
