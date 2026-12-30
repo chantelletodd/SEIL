@@ -15,9 +15,9 @@ export function useCheckIn() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!db) return;
+      // Using the day here matters: the build drops anything only listed below, and never looks again.
+      if (!db || !day) return;
       let active = true;
-      void day;
       takeCheckIn(db, new Date()).then(
         (ask) => {
           if (active && ask) setAsking(true);

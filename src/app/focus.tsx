@@ -5,7 +5,8 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { CrystalPicker } from '@/components/CrystalPicker';
 import { Screen } from '@/components/Screen';
-import { Body, Heading } from '@/components/Text';
+import { ScreenHeading } from '@/components/ScreenHeading';
+import { Body } from '@/components/Text';
 import type { CrystalId } from '@/content/crystals';
 import { chooseFocus } from '@/content/welcome';
 import { useFocus } from '@/db/FocusProvider';
@@ -36,7 +37,7 @@ export default function FocusScreen() {
   return (
     <Screen>
       <View style={styles.top}>
-        <Heading style={styles.center}>{chooseFocus.title}</Heading>
+        <ScreenHeading style={styles.center}>{chooseFocus.title}</ScreenHeading>
         <Body style={[styles.center, styles.intro]}>{chooseFocus.body}</Body>
         <CrystalPicker picks={picks} onChange={setDraft} failed={failed} />
       </View>

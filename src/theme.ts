@@ -14,7 +14,7 @@ export const colors = {
   textOnLight: '#2A2233',
   textOnLightMuted: '#5C5064',
   onDark: '#FFFFFF', // on dark buttons and coloured ticks
-  outline: '#766C8E',
+  outline: '#8A7FA0',
 
   // Taken from the mockups; not in the plan's list.
   tabInactive: '#9F94AE',
@@ -25,6 +25,7 @@ export const colors = {
   inputLine: '#7A6C5A', // around text boxes on pearl
   dashed: '#8A7FA0', // dashed buttons and text boxes on plum
   divider: '#D9CCB6', // fine line on pearl
+  focusRing: '#8F5FD0', // around the control a keyboard is on; shows on plum and on pearl
   scrim: 'rgba(10,8,14,0.65)', // dims the screen behind a sheet
 };
 
@@ -44,7 +45,7 @@ export const fonts = {
 export const type = {
   title: { fontFamily: fonts.heading, fontSize: 34, lineHeight: 39 },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
-  tab: { fontFamily: fonts.bodyBold, fontSize: 11, lineHeight: 16 },
+  tab: { fontFamily: fonts.bodyBold, fontSize: 12, lineHeight: 16 },
 };
 
 export const shadows = {

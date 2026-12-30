@@ -111,7 +111,7 @@ export default function LockedScreen() {
     );
   }
 
-  return <SubScreen title="Locked entries">{content}</SubScreen>;
+  return <SubScreen title="Locked entries" moment={entries ? 'open' : step}>{content}</SubScreen>;
 }
 
 const styles = StyleSheet.create({

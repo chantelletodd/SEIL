@@ -1,15 +1,17 @@
 import type { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Ellipse } from 'react-native-svg';
 
 import { Crystal } from '@/components/Crystal';
 import { Body } from '@/components/Text';
 import { Tip } from '@/components/Tip';
+import { withLight } from '@/content/light';
 import { crystals, type CrystalContent, type CrystalId } from '@/content/crystals';
 import { useProgress } from '@/db/ProgressProvider';
+import { useRoom } from '@/db/TextSizeProvider';
 import { useWelcome } from '@/db/WelcomeProvider';
-import { colors, fonts, maxContentWidth, radius, shadows, spacing } from '@/theme';
+import { colors, fonts, radius, shadows, spacing } from '@/theme';
 
 // Positions come from the mockup, which draws the altar 358 wide.
 const MOCKUP_WIDTH = 358;
@@ -38,12 +40,12 @@ const byId = new Map(crystals.map((crystal) => [crystal.id, crystal]));
 
 /** The chosen crystals together in a ring and the rest on a shelf, or all seven when none are chosen. */
 export function Altar({ focus }: { focus: readonly CrystalId[] }) {
-  const window = useWindowDimensions();
+  const { width, cramped } = useRoom();
   const { lightOf } = useProgress();
-  const width = Math.min(window.width, maxContentWidth) - spacing.lg * 2;
   const chosen = focus.flatMap((id) => byId.get(id) ?? []);
   const others = crystals.filter((crystal) => !focus.includes(crystal.id));
 
+  if (cramped) return <AltarList chosen={chosen} others={others} />;
   if (chosen.length === 0) {
     return <Ring layout={everyCrystal} width={width} shown={crystals} size={59} spot={[110, 112]} glow={0} />;
   }
@@ -63,6 +65,39 @@ export function Altar({ focus }: { focus: readonly CrystalId[] }) {
             </OpenCrystal>
           ))}
         </View>
+      </View>
+    </View>
+  );
+}
+
+type AltarListProps = { chosen: readonly CrystalContent[]; others: readonly CrystalContent[] };
+
+/** The same crystals one below another, for zoom and large text. */
+function AltarList({ chosen, others }: AltarListProps) {
+  const { tipShown, closeTip } = useWelcome();
+  const { lightOf } = useProgress();
+  const row = (crystal: CrystalContent, inFocus: boolean) => (
+    <OpenCrystal key={crystal.id} crystal={crystal} inFocus={inFocus} style={styles.listRow}>
+      <Crystal color={crystal.color} fleck={crystal.fleck} size={inFocus ? 58 : 40} glow={inFocus ? 0.85 : 0} light={lightOf(crystal.id)} />
+      <View style={styles.listNames}>
+        <Body style={styles.listStone}>{crystal.stone}</Body>
+        <Body style={styles.listArea}>{crystal.area}</Body>
+      </View>
+    </OpenCrystal>
+  );
+  return (
+    <View style={styles.list}>
+      {tipShown && (
+        <Tip
+          text={chosen.length > 0 ? 'Yours ↓' : 'Tap any crystal ↓'}
+          label={chosen.length > 0 ? 'These are your crystals' : 'Tap any crystal'}
+          onClose={closeTip}
+        />
+      )}
+      {chosen.map((crystal) => row(crystal, true))}
+      <View style={[styles.shelf, styles.listShelf]}>
+        {chosen.length > 0 && <Body style={styles.shelfTitle}>Also here when you want them</Body>}
+        {others.map((crystal) => row(crystal, false))}
       </View>
     </View>
   );
@@ -127,10 +162,12 @@ type OpenCrystalProps = {
 function OpenCrystal({ crystal, inFocus = false, style, children }: OpenCrystalProps) {
   const router = useRouter();
   const { closeTip } = useWelcome();
+  const { lightOf } = useProgress();
+  const name = `${crystal.stone}, ${crystal.area}${inFocus ? ', in focus' : ''}`;
   return (
     <Pressable
       role="button"
-      aria-label={`${crystal.stone}, ${crystal.area}${inFocus ? ', in focus' : ''}`}
+      aria-label={withLight(name, lightOf(crystal.id))}
       style={style}
       onPress={() => {
         closeTip();
@@ -143,8 +180,8 @@ function OpenCrystal({ crystal, inFocus = false, style, children }: OpenCrystalP
 
 const styles = StyleSheet.create({
   spot: { position: 'absolute', alignItems: 'center', justifyContent: 'center', gap: 3 },
-  stone: { fontFamily: fonts.bodyBold, fontSize: 12, lineHeight: 15, textAlign: 'center' },
-  area: { fontSize: 11, lineHeight: 14, color: colors.textMuted, textAlign: 'center' },
+  stone: { fontFamily: fonts.bodyBold, fontSize: 13, lineHeight: 16, textAlign: 'center' },
+  area: { fontSize: 12, lineHeight: 15, color: colors.textMuted, textAlign: 'center' },
   shelf: {
     marginHorizontal: -4,
     paddingTop: 7,
@@ -153,7 +190,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     boxShadow: shadows.panel,
   },
-  shelfTitle: { fontSize: 11, lineHeight: 17, color: colors.textMuted, textAlign: 'center' },
+  shelfTitle: { fontSize: 12, lineHeight: 18, color: colors.textMuted, textAlign: 'center' },
   shelfRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+  list: { gap: spacing.sm },
+  listRow: { minHeight: 66, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  listNames: { flex: 1 },
+  listStone: { fontFamily: fonts.bodyBold },
+  listArea: { color: colors.textMuted },
+  listShelf: { marginTop: spacing.sm, paddingHorizontal: spacing.md },
   shelfItem: { minWidth: 72, minHeight: 58, alignItems: 'center', gap: 2 },
 });

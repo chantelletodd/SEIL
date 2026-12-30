@@ -69,10 +69,10 @@ describe('migrate', () => {
 describe('settings', () => {
   it('starts empty and changes only what it is given', async () => {
     const { db } = await ready();
-    expect(await loadSettings(db)).toEqual({ onboarded: false, focusChosenOn: null, lastCheckinOn: null });
+    expect(await loadSettings(db)).toEqual({ onboarded: false, focusChosenOn: null, lastCheckinOn: null, textSize: 'standard' });
     await saveSettings(db, { onboarded: true });
     await saveSettings(db, { focusChosenOn: '2027-01-11' });
-    expect(await loadSettings(db)).toEqual({ onboarded: true, focusChosenOn: '2027-01-11', lastCheckinOn: null });
+    expect(await loadSettings(db)).toEqual({ onboarded: true, focusChosenOn: '2027-01-11', lastCheckinOn: null, textSize: 'standard' });
   });
 });
 

@@ -1,10 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Choice } from '@/components/Choice';
 import { GoalCard } from '@/components/GoalCard';
 import { HabitCard } from '@/components/HabitCard';
 import { Screen } from '@/components/Screen';
-import { Body, Heading } from '@/components/Text';
-import { YouButton } from '@/components/YouButton';
+import { TabHeader } from '@/components/TabHeader';
+import { Body } from '@/components/Text';
 import { crystalIds } from '@/content/crystals';
 import { useFocus } from '@/db/FocusProvider';
 import { useHabits } from '@/db/HabitsProvider';
@@ -26,15 +27,14 @@ export default function OneThingScreen() {
   const header = (
     <>
       <View>
-        <Heading style={styles.center}>Just one thing</Heading>
-        <YouButton />
+        <TabHeader title="Just one thing" />
         <Body role="status" style={styles.line}>{line}</Body>
       </View>
       <View role="radiogroup" aria-label="What to show" style={styles.switch}>
         {kinds.map(({ id, name }) => {
           const on = id === kind;
           return (
-            <Pressable
+            <Choice
               key={id}
               role="radio"
               aria-checked={on}
@@ -45,7 +45,7 @@ export default function OneThingScreen() {
               }}
               style={[styles.kind, on && styles.kindOn]}>
               <Body style={[styles.kindName, { color: on ? colors.background : colors.text }]}>{name}</Body>
-            </Pressable>
+            </Choice>
           );
         })}
       </View>
@@ -71,7 +71,6 @@ export default function OneThingScreen() {
 
 const styles = StyleSheet.create({
   page: { flexGrow: 1, gap: 10 },
-  center: { textAlign: 'center' },
   line: { textAlign: 'center', color: colors.textMuted },
   switch: {
     flexDirection: 'row',

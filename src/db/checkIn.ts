@@ -4,7 +4,7 @@ import { loadSettings, saveSettings, type Settings } from './settings';
 const TWO_WEEKS_MS = 14 * 24 * 60 * 60 * 1000;
 
 /** True two weeks after the focus was chosen, and at most every two weeks after that. */
-export function checkInDue({ focusChosenOn, lastCheckinOn }: Settings, now: Date): boolean {
+export function checkInDue({ focusChosenOn, lastCheckinOn }: Pick<Settings, 'focusChosenOn' | 'lastCheckinOn'>, now: Date): boolean {
   if (focusChosenOn === null) return false;
   const latest = [focusChosenOn, lastCheckinOn ?? ''].sort()[1];
   return now.getTime() - new Date(latest).getTime() >= TWO_WEEKS_MS;

@@ -5,7 +5,8 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { CrystalPicker } from '@/components/CrystalPicker';
 import { Screen } from '@/components/Screen';
-import { Body, Heading } from '@/components/Text';
+import { ScreenHeading } from '@/components/ScreenHeading';
+import { Body } from '@/components/Text';
 import { appName } from '@/content/app';
 import type { CrystalId } from '@/content/crystals';
 import { chooseFocus, welcomeCards } from '@/content/welcome';
@@ -53,7 +54,7 @@ export default function WelcomeScreen() {
     <Screen key={step}>
       <Body style={styles.count}>{step + 1} of {welcomeCards.length}</Body>
       <View style={styles.middle}>
-        <Heading style={styles.center}>{card.title}</Heading>
+        <ScreenHeading style={styles.center}>{card.title}</ScreenHeading>
         <Body style={[styles.center, styles.intro]}>{card.body}</Body>
         {choosing && <CrystalPicker picks={draft ?? focus ?? []} onChange={setDraft} failed={failed} />}
         {step === 0 && inPhoneBrowser && (

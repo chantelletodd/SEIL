@@ -39,7 +39,7 @@ export function ChoosePasscode({ onDone, onCancel }: { onDone: () => void; onCan
   return (
     <View style={styles.wrap}>
       <Button look="quiet" label="Cancel" onPress={onCancel} style={styles.cancel} />
-      <Keypad title={first === null ? 'Choose four digits' : 'Type them once more'} problem={problem} onCode={onCode} />
+      <Keypad isScreen title={first === null ? 'Choose four digits' : 'Type them once more'} problem={problem} onCode={onCode} />
       <View style={styles.notes}>
         <Body style={styles.note}>
           This hides locked entries from someone holding your phone. It isn’t strong security.

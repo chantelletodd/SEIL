@@ -4,6 +4,8 @@ import { Pressable, StyleSheet, Text, View, type ViewProps } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Crystal } from '@/components/Crystal';
+import { scaleText, useTextSize } from '@/db/TextSizeProvider';
+import { stayOnTab } from '@/state/arriving';
 import { colors, maxContentWidth, radius, shadows, spacing, type } from '@/theme';
 
 const ALTAR_SIZE = 72;
@@ -11,13 +13,18 @@ const ALTAR_RISE = 24; // how far the Altar button sits above the bar
 
 type TabProps = Omit<TabTriggerSlotProps, 'ref'> & Pick<ComponentProps<typeof Pressable>, 'ref'>;
 
+const thenStay = (onPress: TabProps['onPress']): TabProps['onPress'] => (event) => {
+  stayOnTab();
+  onPress?.(event);
+};
+
 /** The bar itself. Its children are the tabs, in order. */
 export function TabBar({ children, style, ...props }: ViewProps) {
   const insets = useSafeAreaInsets();
   return (
-    <View {...props} role="tablist" aria-label="Main" style={styles.wrap}>
+    <View {...props} role="navigation" style={styles.wrap}>
       <View style={styles.surface} />
-      <View style={[styles.row, { paddingBottom: Math.max(spacing.md, insets.bottom) }]}>
+      <View role="tablist" aria-label="Main" style={[styles.row, { paddingBottom: Math.max(spacing.md, insets.bottom) }]}>
         {children}
       </View>
     </View>
@@ -30,12 +37,13 @@ export function SideTab({
   isFocused = false,
   ...props
 }: TabProps & { label: string; icon: ComponentType<{ color: string }> }) {
+  const { scale } = useTextSize();
   const color = isFocused ? colors.text : colors.tabInactive;
   return (
     <View style={styles.side}>
-      <Pressable {...props} role="tab" aria-label={label} aria-selected={isFocused} style={styles.sideButton}>
+      <Pressable {...props} onPress={thenStay(props.onPress)} role="tab" aria-label={label} aria-selected={isFocused} style={styles.sideButton}>
         <Icon color={color} />
-        <Text style={[type.tab, { color }]}>{label}</Text>
+        <Text style={[scaleText(type.tab, scale), { color }]}>{label}</Text>
       </Pressable>
     </View>
   );
@@ -45,6 +53,7 @@ export function AltarTab({ isFocused = false, ...props }: TabProps) {
   return (
     <Pressable
       {...props}
+      onPress={thenStay(props.onPress)}
       role="tab"
       aria-label="Altar"
       aria-selected={isFocused}
@@ -81,7 +90,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
   },
   side: { flex: 1, alignItems: 'center' },
-  sideButton: { minWidth: 72, minHeight: 52, alignItems: 'center', justifyContent: 'center', gap: 3 },
+  sideButton: { minWidth: 58, minHeight: 52, alignItems: 'center', justifyContent: 'center', gap: 3 },
   altar: {
     width: ALTAR_SIZE,
     height: ALTAR_SIZE,

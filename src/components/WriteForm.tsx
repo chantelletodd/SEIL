@@ -1,12 +1,15 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import { appName } from '@/content/app';
+import { scaleText, useTextSize } from '@/db/TextSizeProvider';
 import { colors, fonts, spacing } from '@/theme';
 
 import { Button } from './Button';
+import { Choice } from './Choice';
 import { Screen } from './Screen';
+import { ScreenHeading } from './ScreenHeading';
 import { Body, Heading } from './Text';
 
 type WriteFormProps = {
@@ -40,11 +43,12 @@ export function useLeave() {
 /** The shared parts of writing your own habit or goal. */
 export function WriteForm(props: WriteFormProps) {
   const leave = useLeave();
+  const { scale } = useTextSize();
   return (
     <Screen>
       <View style={styles.form}>
         <Button look="quiet" label="Cancel" onPress={leave} style={styles.cancel} />
-        <Heading>{props.title}</Heading>
+        <ScreenHeading>{props.title}</ScreenHeading>
         <View style={styles.part}>
           <Body style={styles.label}>{props.label}</Body>
           <TextInput
@@ -55,7 +59,7 @@ export function WriteForm(props: WriteFormProps) {
             returnKeyType="done"
             value={props.text}
             onChangeText={props.onChangeText}
-            style={styles.input}
+            style={scaleText(styles.input, scale)}
           />
         </View>
         {props.children}
@@ -82,7 +86,7 @@ export function Choices<T extends string>({ title, options, chosen, onChoose }: 
       {options.map(({ id, name }) => {
         const on = id === chosen;
         return (
-          <Pressable
+          <Choice
             key={id}
             role="radio"
             aria-checked={on}
@@ -90,7 +94,7 @@ export function Choices<T extends string>({ title, options, chosen, onChoose }: 
             onPress={() => onChoose(id)}
             style={[styles.choice, on && styles.choiceOn]}>
             <Body style={{ color: on ? colors.textOnLight : colors.text }}>{name}</Body>
-          </Pressable>
+          </Choice>
         );
       })}
     </View>

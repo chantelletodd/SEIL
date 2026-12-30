@@ -7,8 +7,8 @@ import { Button } from '@/components/Button';
 import { CheckIn } from '@/components/CheckIn';
 import { Screen } from '@/components/Screen';
 import { StonesGuide } from '@/components/StonesGuide';
-import { Body, Heading } from '@/components/Text';
-import { YouButton } from '@/components/YouButton';
+import { TabHeader } from '@/components/TabHeader';
+import { Body } from '@/components/Text';
 import { useFocus } from '@/db/FocusProvider';
 import { useCheckIn } from '@/db/useCheckIn';
 import { colors, fonts, minTapTarget, shadows } from '@/theme';
@@ -33,16 +33,15 @@ export default function AltarScreen() {
           />
         )
       }>
-      <View>
-        <Heading style={styles.title}>Your altar</Heading>
-        <Pressable
-          role="button"
-          aria-label="About the stones"
-          style={styles.guideButton}
-          onPress={() => setGuideOpen(true)}>
-          <Body style={styles.guideText}>?</Body>
-        </Pressable>
-        <YouButton />
+      <View style={styles.header}>
+        <TabHeader
+          title="Your altar"
+          left={
+            <Pressable role="button" aria-label="About the stones" style={styles.guideButton} onPress={() => setGuideOpen(true)}>
+              <Body style={styles.guideText}>?</Body>
+            </Pressable>
+          }
+        />
       </View>
       {focus && (
         <>
@@ -70,13 +69,10 @@ export default function AltarScreen() {
 }
 
 const styles = StyleSheet.create({
-  title: { textAlign: 'center', marginHorizontal: minTapTarget, marginVertical: 5 },
+  header: { marginVertical: 5 },
   change: { marginTop: -2, marginBottom: 2 },
   main: { minHeight: 56, borderRadius: 28, marginTop: 28 },
   guideButton: {
-    position: 'absolute',
-    left: 0,
-    top: -4,
     width: minTapTarget,
     height: minTapTarget,
     borderRadius: minTapTarget / 2,

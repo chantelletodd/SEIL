@@ -8,12 +8,13 @@ type TipProps = {
   /** What screen readers say, without the arrow. */
   label: string;
   onClose: () => void;
-  style: ViewStyle;
+  /** Where it floats, or nothing to sit in the page. */
+  style?: ViewStyle;
 };
 
 export function Tip({ text, label, onClose, style }: TipProps) {
   return (
-    <View style={[styles.tip, style]}>
+    <View style={[styles.tip, style && styles.floating, style]}>
       <Body role="status" aria-label={label} style={styles.text}>{text}</Body>
       <Pressable role="button" aria-label="Dismiss tip" onPress={onClose} style={styles.close}>
         <Body style={styles.cross}>×</Body>
@@ -24,8 +25,6 @@ export function Tip({ text, label, onClose, style }: TipProps) {
 
 const styles = StyleSheet.create({
   tip: {
-    position: 'absolute',
-    zIndex: 1,
     paddingLeft: 12,
     borderRadius: 14,
     backgroundColor: colors.popup,
@@ -33,7 +32,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  text: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 12, lineHeight: 16, color: colors.textOnLight },
+  floating: { position: 'absolute', zIndex: 1 },
+  text: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 13, lineHeight: 17, color: colors.textOnLight },
   close: { width: minTapTarget, height: minTapTarget, alignItems: 'center', justifyContent: 'center' },
   cross: { fontSize: 18, color: colors.textOnLight },
 });

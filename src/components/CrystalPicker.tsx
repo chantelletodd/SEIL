@@ -1,10 +1,12 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Choice } from '@/components/Choice';
 import { Body } from '@/components/Text';
 import { crystals, type CrystalId } from '@/content/crystals';
 import { maxFocus } from '@/db/focus';
 import { useFocus } from '@/db/FocusProvider';
+import { useRoom } from '@/db/TextSizeProvider';
 import { colors, fonts, spacing } from '@/theme';
 
 type CrystalPickerProps = {
@@ -17,6 +19,7 @@ type CrystalPickerProps = {
 /** The seven stones to choose from. It only reports changes: saving is up to the screen. */
 export function CrystalPicker({ picks, onChange, failed }: CrystalPickerProps) {
   const { lasting } = useFocus();
+  const { cramped } = useRoom();
   const toggle = (id: CrystalId) => {
     if (picks.includes(id)) onChange(picks.filter((pick) => pick !== id));
     else if (picks.length < maxFocus) onChange([...picks, id]);
@@ -30,8 +33,9 @@ export function CrystalPicker({ picks, onChange, failed }: CrystalPickerProps) {
       <View style={styles.list}>
         {crystals.map((crystal) => {
           const chosen = picks.includes(crystal.id);
+          const mark = <Body style={styles.mark}>{chosen ? 'Chosen' : ''}</Body>;
           return (
-            <Pressable
+            <Choice
               key={crystal.id}
               role="checkbox"
               aria-checked={chosen}
@@ -39,12 +43,15 @@ export function CrystalPicker({ picks, onChange, failed }: CrystalPickerProps) {
               onPress={() => toggle(crystal.id)}
               style={[styles.row, { borderColor: chosen ? colors.cream : 'transparent' }]}>
               <View style={[styles.dot, { backgroundColor: crystal.color }]} />
-              <Body style={styles.name}>
-                <Text style={styles.bold}>{crystal.stone}</Text>{' '}
-                <Text style={styles.muted}>{crystal.area}</Text>
-              </Body>
-              <Body style={styles.mark}>{chosen ? 'Chosen' : ''}</Body>
-            </Pressable>
+              <View style={styles.name}>
+                <Body>
+                  <Text style={styles.bold}>{crystal.stone}</Text>{' '}
+                  <Text style={styles.muted}>{crystal.area}</Text>
+                </Body>
+                {cramped && chosen && mark}
+              </View>
+              {!cramped && mark}
+            </Choice>
           );
         })}
       </View>

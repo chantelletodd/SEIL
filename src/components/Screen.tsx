@@ -9,7 +9,7 @@ import { colors, maxContentWidth, spacing } from '@/theme';
 export function Screen({ children, overlay }: { children: ReactNode; overlay?: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={styles.screen}>
+    <View role="main" style={styles.screen}>
       <Glow />
       <ScrollView
         keyboardShouldPersistTaps="handled"

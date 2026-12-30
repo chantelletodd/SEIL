@@ -2,8 +2,10 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { passcodeLength } from '@/db/passcode';
+import { useRoom } from '@/db/TextSizeProvider';
 import { colors, fonts, spacing } from '@/theme';
 
+import { ScreenHeading } from './ScreenHeading';
 import { Body, Heading } from './Text';
 
 type KeypadProps = {
@@ -12,12 +14,19 @@ type KeypadProps = {
   problem?: string | null;
   /** Called with all four digits. The pad then clears, ready for another go. */
   onCode: (code: string) => Promise<void> | void;
+  /** Set when the pad is the whole screen, so its title is the screen's. */
+  isScreen?: boolean;
 };
 
 const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'delete'];
 
 /** Four digits on our own buttons, so browsers never offer to save them as a password. */
-export function Keypad({ title, problem, onCode }: KeypadProps) {
+export function Keypad({ title, problem, onCode, isScreen }: KeypadProps) {
+  const { width } = useRoom();
+  // Smaller keys, closer together, when zoomed in.
+  const gap = width < KEY * 3 + spacing.lg * 2 ? spacing.sm : spacing.lg;
+  const size = Math.min(KEY, Math.floor((width - gap * 2) / 3));
+  const round = { width: size, height: size };
   const [count, setCount] = useState(0);
   // Kept outside state so quick taps are never lost.
   const code = useRef('');
@@ -65,17 +74,21 @@ export function Keypad({ title, problem, onCode }: KeypadProps) {
 
   return (
     <View style={styles.wrap}>
-      <Heading aria-level={2} style={styles.title}>{title}</Heading>
+      {isScreen ? (
+        <ScreenHeading style={styles.title}>{title}</ScreenHeading>
+      ) : (
+        <Heading aria-level={2} style={styles.title}>{title}</Heading>
+      )}
       <View role="status" aria-label={`${count} of ${passcodeLength} digits`} style={styles.dots}>
         {Array.from({ length: passcodeLength }, (_, index) => (
           <View key={index} style={[styles.dot, index < count && styles.dotOn]} />
         ))}
       </View>
       <Body role="alert" style={styles.problem}>{problem ?? ''}</Body>
-      <View style={styles.keys}>
+      <View style={[styles.keys, { width: size * 3 + gap * 2, gap }]}>
         {keys.map((key, index) =>
           key === '' ? (
-            <View key={index} style={styles.space} />
+            <View key={index} style={round} />
           ) : (
             <Pressable
               key={index}
@@ -83,7 +96,7 @@ export function Keypad({ title, problem, onCode }: KeypadProps) {
               aria-label={key === 'delete' ? 'Delete a digit' : key}
               onPressIn={() => light(key)}
               onPress={() => void press(key)}
-              style={[styles.key, key === 'delete' && styles.plain, key === lit && styles.lit]}>
+              style={[styles.key, round, key === 'delete' && styles.plain, key === lit && styles.lit]}>
               <Body style={[key === 'delete' ? styles.delete : styles.digit, key === lit && styles.litText]}>{key === 'delete' ? 'Delete' : key}</Body>
             </Pressable>
           ),
@@ -103,11 +116,8 @@ const styles = StyleSheet.create({
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: colors.cream },
   dotOn: { backgroundColor: colors.cream },
   problem: { minHeight: 22, textAlign: 'center' },
-  keys: { width: KEY * 3 + spacing.lg * 2, flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg },
-  space: { width: KEY, height: KEY },
+  keys: { flexDirection: 'row', flexWrap: 'wrap' },
   key: {
-    width: KEY,
-    height: KEY,
     borderRadius: KEY / 2,
     borderWidth: 1,
     borderColor: colors.outline,

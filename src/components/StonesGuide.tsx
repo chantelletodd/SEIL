@@ -11,7 +11,7 @@ type StonesGuideProps = { visible: boolean; onClose: () => void; onChangeFocus: 
 export function StonesGuide({ visible, onClose, onChangeFocus }: StonesGuideProps) {
   const insets = useSafeAreaInsets();
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal aria-label="About the stones" visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.wrap}>
         {/* Tapping outside closes it. Screen readers and keyboards use the Close button or Escape. */}
         <Pressable style={[StyleSheet.absoluteFill, styles.scrim]} onPress={onClose} aria-hidden tabIndex={-1} testID="scrim" />

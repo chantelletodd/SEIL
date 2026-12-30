@@ -82,7 +82,7 @@ export const colors = {
   textMuted: '#B9AFC4',
   textOnLight: '#2A2233',
   textOnLightMuted: '#5C5064',
-  outline: '#766C8E',
+  outline: '#8A7FA0',
 };
 export const radius = { card: 26, button: 26, panel: 20 };
 export const minTapTarget = 44;
@@ -100,7 +100,7 @@ Testers get the link before week 11; public launch at the end of March. No app s
 - [x] Week 7, from 15 Feb: journal saving, passcode for private entries, export.
 - [x] Week 8, from 22 Feb: progress screens, two-week check-in, delete all data.
 - [x] Week 9, from 1 Mar: add the manifest, icon and offline support.
-- [ ] Before week 11: settle the name and web address, then find 3 to 5 testers or more and send them the link.
-- [ ] Week 10, from 8 Mar: accessibility pass: screen reader, large text, contrast, tap sizes.
+- [ ] Before week 11: settle the name and web address, then find 3 to 5 testers or more and send them the link. Include someone who uses VoiceOver if possible: week 10 was checked with automatic scans and a keyboard, but never by ear.
+- [x] Week 10, from 8 Mar: accessibility pass: screen reader, large text, contrast, tap sizes.
 - [ ] Week 11, from 15 Mar: fix what testers report. Privacy page and portfolio case study.
 - [ ] Week 12, from 22 Mar: screenshots, final checks, share the public link.

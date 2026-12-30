@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
+import { ScreenHeading } from '@/components/ScreenHeading';
 import { Body, Heading } from '@/components/Text';
 import { crystalIds, crystals, type CrystalContent } from '@/content/crystals';
 import { feltWords } from '@/content/feelings';
@@ -58,7 +59,7 @@ function AreaScreen({ crystal }: { crystal: CrystalContent }) {
         <Button look="quiet" label="All areas" onPress={() => router.dismissTo('/progress')} style={styles.back} />
         <View>
           <View style={[styles.stripe, { backgroundColor: crystal.color }]} />
-          <Heading>{crystal.area}</Heading>
+          <ScreenHeading title={`${crystal.area} progress`}>{crystal.area}</ScreenHeading>
           <Body style={styles.muted}>{crystal.stone}</Body>
         </View>
         {failed && <Body role="alert">This didn’t open. Go back and try again.</Body>}

@@ -2,7 +2,8 @@ import { useRouter, type Href } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
-import { Body, Heading } from '@/components/Text';
+import { ScreenHeading } from '@/components/ScreenHeading';
+import { Body } from '@/components/Text';
 import { appName } from '@/content/app';
 import { usePlace } from '@/state/installed';
 import { colors, fonts, radius, shadows, spacing } from '@/theme';
@@ -12,6 +13,7 @@ const rows: readonly { label: string; href: Href }[] = [
   { label: 'Locked entries', href: '/locked' },
   { label: 'Save a copy of my data', href: '/copy' },
   { label: `How ${appName} works`, href: '/guide' },
+  { label: 'Text size', href: '/text-size' },
   { label: 'Add to your home screen', href: '/install' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Delete all my data', href: '/delete' },
@@ -23,7 +25,7 @@ export default function YouScreen() {
   const shown = rows.filter(({ href }) => !(installed && href === '/install'));
   return (
     <Screen>
-      <Heading style={styles.title}>You</Heading>
+      <ScreenHeading style={styles.title}>You</ScreenHeading>
       <View style={styles.list}>
         {shown.map(({ label, href }) => (
           <Pressable key={label} role="link" aria-label={label} onPress={() => router.push(href)} style={styles.row}>

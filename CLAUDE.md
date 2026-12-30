@@ -34,6 +34,7 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - Choose a font family from `fonts` instead of setting `fontWeight`.
 - `src/content/crystals.ts`: the seven stones. Their ids are saved in people’s data, so never rename one.
 - The tabs forget which one was open when another screen covers them. Return with `router.dismissTo('/one-thing')`, not `back()`.
+- The build drops `void something;`, so an effect must truly use a value to run again when it changes.
 - In tests that open the app, `findBy` waits in pretend time. For real background work, such as checking a passcode, use `waitForReal()`. Change the date mid-test with `jest.setSystemTime()`, not `setTime()`.
 - Tests live in `src/__tests__/`, never in `src/app/`, where files become routes.
 
@@ -72,6 +73,11 @@ Also check visual changes in a browser at 390×844 against the mockup. Passing t
 - Cormorant Garamond for headings, Nunito Sans for everything else.
 - Tap targets are at least 44px. Give controls a role, a label and a selected state.
 - Never turn off pinch zoom.
+- Use one `ScreenHeading` per screen, or `SubScreen`. It names the page and moves screen readers there. Give `SubScreen` a new `moment` when its steps change.
+- Text goes through `Heading`, `Body` or `Button`, which follow the Text size setting. Use `scaleText()` for anything else.
+- Use `useRoom()` for the screen's width. When `cramped`, stack things instead of placing them side by side.
+- Use `Choice` for radios, checkboxes and switches, or the space bar won't work.
+- Check new screens at Larger text, 200% zoom (195 wide) and 320 wide.
 
 ## Product rules
 - No streaks, scores, countdowns or catch-up messages.

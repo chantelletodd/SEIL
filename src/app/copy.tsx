@@ -68,7 +68,7 @@ export default function CopyScreen() {
   };
 
   return (
-    <SubScreen title="Save a copy">
+    <SubScreen title="Save a copy" moment={step === 'passcode' ? 'passcode' : 'copy'}>
       <Body style={styles.muted}>
         A plain text file with your focus, goals, habits and journal, to keep or read anywhere.
       </Body>

@@ -6,7 +6,8 @@ import { useDatabase } from '@/db/DatabaseProvider';
 import { colors, spacing } from '@/theme';
 
 import { Screen } from './Screen';
-import { Body, Heading } from './Text';
+import { Body } from './Text';
+import { ScreenHeading } from './ScreenHeading';
 
 const messages = {
   waiting: {
@@ -35,7 +36,7 @@ export function DatabaseNotice({ children }: { children: ReactNode }) {
 function Message({ title, body }: { title: string; body: string }) {
   return (
     <Screen>
-      <Heading style={{ textAlign: 'center' }}>{title}</Heading>
+      <ScreenHeading style={{ textAlign: 'center' }}>{title}</ScreenHeading>
       <Body
         role="status"
         style={{ textAlign: 'center', color: colors.textMuted, marginTop: spacing.md }}>

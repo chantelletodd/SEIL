@@ -4,6 +4,13 @@ import type { PropsWithChildren } from 'react';
 import { appLine, appName } from '@/content/app';
 import { colors } from '@/theme';
 
+const css = `
+body{background-color:${colors.background}}
+:focus-visible{outline:3px solid ${colors.focusRing};outline-offset:2px}
+h1:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+`;
+
 // The page around the app on web. viewport-fit=cover lets us see the iPhone's safe areas.
 export default function Root({ children }: PropsWithChildren) {
   // Expo SDK 58 passes the app's styles and scripts through here; all four must be rendered.
@@ -21,7 +28,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content={colors.background} />
         <ScrollViewStyleReset />
-        <style>{`body{background-color:${colors.background}}`}</style>
+        <style>{css}</style>
         {headNodes}
       </head>
       <body {...bodyAttributes}>

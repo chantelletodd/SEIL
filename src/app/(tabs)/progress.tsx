@@ -3,9 +3,10 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Crystal } from '@/components/Crystal';
 import { Screen } from '@/components/Screen';
-import { Body, Heading } from '@/components/Text';
-import { YouButton } from '@/components/YouButton';
+import { TabHeader } from '@/components/TabHeader';
+import { Body } from '@/components/Text';
 import { crystals } from '@/content/crystals';
+import { withLight } from '@/content/light';
 import { useProgress } from '@/db/ProgressProvider';
 import { colors, fonts, radius, shadows, spacing } from '@/theme';
 
@@ -14,10 +15,7 @@ export default function ProgressScreen() {
   const { lightOf } = useProgress();
   return (
     <Screen>
-      <View>
-        <Heading style={styles.center}>Progress</Heading>
-        <YouButton />
-      </View>
+      <TabHeader title="Progress" />
       <Body style={styles.intro}>Every small thing helps a crystal grow. Tap one to look back.</Body>
       <View style={[styles.panel, styles.list]}>
         {crystals.map((crystal) => {
@@ -26,7 +24,7 @@ export default function ProgressScreen() {
             <Pressable
               key={crystal.id}
               role="link"
-              aria-label={crystal.area}
+              aria-label={withLight(crystal.area, light)}
               onPress={() => router.push({ pathname: '/area/[id]', params: { id: crystal.id } })}
               style={styles.row}>
               <Crystal color={crystal.color} size={44} light={light} />
@@ -44,7 +42,6 @@ export default function ProgressScreen() {
 }
 
 const styles = StyleSheet.create({
-  center: { textAlign: 'center' },
   intro: { marginVertical: spacing.md, textAlign: 'center', color: colors.textMuted },
   panel: { paddingHorizontal: spacing.lg, borderRadius: radius.panel, backgroundColor: colors.surface, boxShadow: shadows.panel },
   list: { paddingVertical: spacing.xs },

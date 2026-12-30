@@ -67,6 +67,7 @@ export const migrations: readonly string[] = [
   `,
   // A scrambled passcode, as "salt:hash". Never the digits themselves.
   'ALTER TABLE settings ADD COLUMN passcode TEXT;',
+  "ALTER TABLE settings ADD COLUMN text_size TEXT NOT NULL DEFAULT 'standard' CHECK (text_size IN ('standard', 'large', 'larger'));",
 ];
 
 /** Brings the database up to date. Each step fully succeeds or changes nothing. */

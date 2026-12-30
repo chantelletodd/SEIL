@@ -40,7 +40,7 @@ export default function DeleteScreen() {
   }
 
   return (
-    <SubScreen title="Delete all my data">
+    <SubScreen title="Delete all my data" moment={sure ? 'sure' : 'first'}>
       {sure ? (
         <>
           <Body role="alert">Are you sure? Everything will be gone, and nobody can get it back.</Body>

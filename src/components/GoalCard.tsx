@@ -255,5 +255,5 @@ const styles = StyleSheet.create({
   place: { flexBasis: 96, flexShrink: 1, minHeight: 64, alignItems: 'center', gap: spacing.xs },
   circle: { width: 40, height: 40, borderRadius: 20 },
   free: { borderWidth: 2, borderStyle: 'dashed', borderColor: colors.outline },
-  placeName: { fontSize: 12, lineHeight: 17, textAlign: 'center' },
+  placeName: { fontSize: 13, lineHeight: 18, textAlign: 'center' },
 });

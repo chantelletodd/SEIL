@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { colors, minTapTarget, spacing } from '@/theme';
 
+import { Choice } from './Choice';
 import { Body } from './Text';
 
 type WordChoiceProps = {
@@ -18,7 +19,7 @@ export function WordChoice({ label, words, chosen, onChange }: WordChoiceProps) 
       {words.map((word) => {
         const on = word === chosen;
         return (
-          <Pressable
+          <Choice
             key={word}
             role="radio"
             aria-checked={on}
@@ -26,7 +27,7 @@ export function WordChoice({ label, words, chosen, onChange }: WordChoiceProps) 
             onPress={() => onChange(on ? null : word)}
             style={[styles.word, on && styles.chosen]}>
             <Body style={{ color: on ? colors.onDark : colors.textOnLight }}>{word}</Body>
-          </Pressable>
+          </Choice>
         );
       })}
     </View>

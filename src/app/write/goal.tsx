@@ -1,7 +1,8 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Choice } from '@/components/Choice';
 import { Screen } from '@/components/Screen';
 import { Body, Heading } from '@/components/Text';
 import { Choices, useLeave, WriteForm, type WriteParams } from '@/components/WriteForm';
@@ -69,7 +70,7 @@ function WriteGoal({ goals, first }: { goals: readonly Goal[]; first: CrystalId 
           {crystals.map((crystal) => {
             const on = crystal.id === area;
             return (
-              <Pressable
+              <Choice
                 key={crystal.id}
                 role="radio"
                 aria-checked={on}
@@ -80,7 +81,7 @@ function WriteGoal({ goals, first }: { goals: readonly Goal[]; first: CrystalId 
                 }}
                 style={[styles.area, { borderColor: crystal.color }, on && styles.areaOn]}>
                 <Body style={{ color: on ? colors.textOnLight : colors.text }}>{crystal.area}</Body>
-              </Pressable>
+              </Choice>
             );
           })}
         </View>

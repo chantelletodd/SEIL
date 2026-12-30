@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { appName } from '@/content/app';
 import type { CrystalContent } from '@/content/crystals';
@@ -11,6 +11,7 @@ import { useTapGuard } from '@/state/useTapGuard';
 import { colors, fonts, spacing } from '@/theme';
 
 import { Button } from './Button';
+import { Choice } from './Choice';
 import { Body, Heading } from './Text';
 
 /** A stone's three habits. Tapping one marks it done, and tapping it again takes that back. */
@@ -48,7 +49,7 @@ export function HabitList({ crystal }: { crystal: CrystalContent }) {
           const done = isDone(habit);
           const color = done ? colors.onDark : colors.textOnLight;
           return (
-            <Pressable
+            <Choice
               key={text}
               role="checkbox"
               aria-checked={done}
@@ -57,7 +58,7 @@ export function HabitList({ crystal }: { crystal: CrystalContent }) {
               style={[styles.habit, done && styles.habitDone]}>
               <Body style={[styles.text, { color }]}>{text}</Body>
               <Body style={[styles.mark, { color }]}>{done ? '✓' : '+'}</Body>
-            </Pressable>
+            </Choice>
           );
         })}
       </View>

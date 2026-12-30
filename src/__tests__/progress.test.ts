@@ -117,7 +117,7 @@ it('deletes everything, leaving a fresh start', async () => {
   for (const table of ['focus', 'custom_item', 'goal', 'completion', 'journal_entry']) {
     expect(raw.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()?.n).toBe(0);
   }
-  expect(await loadSettings(db)).toEqual({ onboarded: false, focusChosenOn: null, lastCheckinOn: null });
+  expect(await loadSettings(db)).toEqual({ onboarded: false, focusChosenOn: null, lastCheckinOn: null, textSize: 'standard' });
   expect(await hasPasscode(db)).toBe(false);
   await migrate(db);
   await holdGoal(db, { ...walk, createdAt: on(2).toISOString() });

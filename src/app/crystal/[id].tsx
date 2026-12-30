@@ -10,7 +10,8 @@ import { HabitList } from '@/components/HabitList';
 import { JournalCard } from '@/components/JournalCard';
 import { PearlCard } from '@/components/PearlCard';
 import { Screen } from '@/components/Screen';
-import { Body, Heading } from '@/components/Text';
+import { ScreenHeading } from '@/components/ScreenHeading';
+import { Body } from '@/components/Text';
 import { crystalIds, crystals, type CrystalContent } from '@/content/crystals';
 import { useProgress } from '@/db/ProgressProvider';
 import { useDraft } from '@/state/DraftsProvider';
@@ -60,7 +61,7 @@ function CrystalScreen({ crystal }: { crystal: CrystalContent }) {
       </View>
       <View style={styles.crystal}>
         <Crystal color={crystal.color} size={145} glow={0.85} light={lightOf(crystal.id)} face={crystal.pale ? colors.background : colors.text} />
-        <Heading style={styles.hello}>How are you, really?</Heading>
+        <ScreenHeading title={`${crystal.stone}, ${crystal.area}`} style={styles.hello}>How are you, really?</ScreenHeading>
       </View>
       <JournalCard crystal={crystal} onNeedPasscode={() => setChoosing(true)} />
       <View style={styles.gap} />

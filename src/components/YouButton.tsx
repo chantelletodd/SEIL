@@ -4,7 +4,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { colors, minTapTarget, shadows } from '@/theme';
 
-/** Sits at the top right of each tab screen, beside its heading. */
+/** Opens You, from the top right of each tab. */
 export function YouButton() {
   const router = useRouter();
   return (
@@ -19,10 +19,6 @@ export function YouButton() {
 
 const styles = StyleSheet.create({
   button: {
-    position: 'absolute',
-    right: 0,
-    top: -4,
-    zIndex: 1,
     width: minTapTarget,
     height: minTapTarget,
     borderRadius: minTapTarget / 2,

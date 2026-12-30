@@ -1,15 +1,17 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import { appName } from '@/content/app';
 import type { CrystalContent } from '@/content/crystals';
 import type { Entry } from '@/db/journal';
 import { useJournal } from '@/db/JournalProvider';
+import { scaleText, useTextSize } from '@/db/TextSizeProvider';
 import { useDraft } from '@/state/DraftsProvider';
 import { useTapGuard } from '@/state/useTapGuard';
 import { colors, fonts, minTapTarget, spacing } from '@/theme';
 
 import { Button } from './Button';
+import { Choice } from './Choice';
 import { LockIcon } from './LockIcon';
 import { PearlCard } from './PearlCard';
 import { Body, Heading } from './Text';
@@ -21,6 +23,7 @@ type JournalCardProps = { crystal: CrystalContent; onNeedPasscode: () => void };
 export function JournalCard({ crystal, onNeedPasscode }: JournalCardProps) {
   const { lasting, passcodeSet, save, remove } = useJournal();
   const [draft, setDraft] = useDraft(crystal.id);
+  const { scale } = useTextSize();
   const guard = useTapGuard();
   const [saved, setSaved] = useState<Entry | null>(null);
   const [failed, setFailed] = useState(false);
@@ -90,13 +93,13 @@ export function JournalCard({ crystal, onNeedPasscode }: JournalCardProps) {
         placeholderTextColor={colors.textOnLightMuted}
         value={draft.text}
         onChangeText={(next) => setDraft({ ...draft, text: next })}
-        style={styles.input}
+        style={[scaleText(styles.input, scale), { height: 72 * scale }]}
       />
       <Body style={styles.note}>
         {lasting ? 'Your journal stays on this device.' : `This page can’t save, so your words go when you close ${appName}.`}
       </Body>
       {lasting && (
-        <Pressable
+        <Choice
           role="switch"
           aria-checked={draft.locked}
           aria-label="Lock this entry"
@@ -110,7 +113,7 @@ export function JournalCard({ crystal, onNeedPasscode }: JournalCardProps) {
           <Body style={{ color: draft.locked ? colors.onDark : colors.textOnLight }}>
             {draft.locked ? 'Locked' : 'Lock this entry'}
           </Body>
-        </Pressable>
+        </Choice>
       )}
       <Button
         look="dark"
@@ -139,7 +142,6 @@ export function JournalCard({ crystal, onNeedPasscode }: JournalCardProps) {
 const styles = StyleSheet.create({
   prompt: { fontSize: 26, lineHeight: 31, textAlign: 'center', color: colors.textOnLight },
   input: {
-    height: 72,
     padding: 12,
     borderRadius: 16,
     borderWidth: 1,

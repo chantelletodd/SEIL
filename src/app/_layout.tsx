@@ -15,6 +15,7 @@ import { GoalsProvider } from '@/db/GoalsProvider';
 import { HabitsProvider } from '@/db/HabitsProvider';
 import { JournalProvider } from '@/db/JournalProvider';
 import { ProgressProvider } from '@/db/ProgressProvider';
+import { TextSizeProvider } from '@/db/TextSizeProvider';
 import { WelcomeProvider } from '@/db/WelcomeProvider';
 import { DraftsProvider } from '@/state/DraftsProvider';
 import { startOffline } from '@/state/offline';
@@ -37,25 +38,27 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style="light" />
       <DatabaseProvider>
-        <DatabaseNotice>
-          <FocusProvider>
-            <WelcomeProvider>
-              <HabitsProvider>
-                <GoalsProvider>
-                  <OneThingProvider>
-                    <JournalProvider>
-                      <ProgressProvider>
-                        <DraftsProvider>
-                          <Slot />
-                        </DraftsProvider>
-                      </ProgressProvider>
-                    </JournalProvider>
-                  </OneThingProvider>
-                </GoalsProvider>
-              </HabitsProvider>
-            </WelcomeProvider>
-          </FocusProvider>
-        </DatabaseNotice>
+        <TextSizeProvider>
+          <DatabaseNotice>
+            <FocusProvider>
+              <WelcomeProvider>
+                <HabitsProvider>
+                  <GoalsProvider>
+                    <OneThingProvider>
+                      <JournalProvider>
+                        <ProgressProvider>
+                          <DraftsProvider>
+                            <Slot />
+                          </DraftsProvider>
+                        </ProgressProvider>
+                      </JournalProvider>
+                    </OneThingProvider>
+                  </GoalsProvider>
+                </HabitsProvider>
+              </WelcomeProvider>
+            </FocusProvider>
+          </DatabaseNotice>
+        </TextSizeProvider>
       </DatabaseProvider>
     </SafeAreaProvider>
   );

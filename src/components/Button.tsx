@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, type PressableProps, type ViewStyle } from 'react-native';
 
+import { scaleText, useTextSize } from '@/db/TextSizeProvider';
 import { colors, fonts, minTapTarget, radius, type } from '@/theme';
 
 type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
@@ -13,9 +14,10 @@ type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
 
 export function Button({ label, look = 'primary', color = colors.cream, style, ...props }: ButtonProps) {
   const textColor = { primary: colors.background, quiet: colors.text, dashed: colors.text, dark: colors.onDark, outline: colors.raised, link: color }[look];
+  const { scale } = useTextSize();
   return (
     <Pressable role="button" {...props} style={[styles.base, styles[look], style]}>
-      <Text style={[look === 'link' ? styles.linkText : styles.text, { color: textColor }]}>{label}</Text>
+      <Text style={[scaleText(look === 'link' ? styles.linkText : styles.text, scale), { color: textColor }]}>{label}</Text>
     </Pressable>
   );
 }
