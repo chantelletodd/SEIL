@@ -1,0 +1,179 @@
+<title>Seil case study</title>
+<meta name="claude:search" content="A portfolio case study of Seil, a calm wellbeing web app built around seven crystals. It explains the idea and the designer's role, and shows the app's screens, the main product decisions, the technical problems solved, accessibility work and what is still untested. Dark plum page with crystal artwork and phone screenshots.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--plum:#17131F;--surface:#221D2E;--ink:#F3EDE4;--soft:#C4BBCF;--cream:#E9DCC3;--pearl:#EFE6E4;--dark:#2A2233;--dim:#5C5064}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plum);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin-inline:auto}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,52px)}
+h2{font-size:clamp(32px,4vw,44px)}
+h3{font-size:27px}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #B48BEA;outline-offset:3px}
+.lead{font-size:19px;color:var(--soft)}
+.stack{display:grid;gap:20px;align-content:start}
+
+.hero{background:radial-gradient(90% 80% at 60% 0,#3b2b3e,var(--plum));margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,5vw,72px));padding-bottom:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .stack{padding-bottom:clamp(40px,5vw,72px)}
+.scene{position:relative;height:clamp(460px,60vw,640px);align-self:end}
+.scene svg{position:absolute}
+.scene img{position:absolute;left:50%;top:28px;translate:-50% 0;width:min(66%,330px)}
+.shot{display:block;width:100%;height:auto;border-radius:clamp(20px,8%,36px);border:5px solid #0d0a12;box-shadow:0 0 0 1px #5b4f6d,0 24px 50px rgba(0,0,0,.45)}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:8px 24px;border-radius:26px;font-weight:700;text-decoration:none;border:1.5px solid #8A7FA0}
+.go a:first-child{background:var(--cream);border-color:var(--cream);color:var(--dark)}
+
+.pearl{background:linear-gradient(#EFE6E4,#E4D8DC);color:var(--dark)}
+.pearl .lead,.pearl .grid p{color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,52px) clamp(32px,6vw,88px);margin-top:clamp(28px,4vw,48px)}
+.grid>div{display:grid;gap:8px;align-content:start}
+
+.tour{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
+.tour p{margin-top:18px;font-size:16px;color:var(--soft)}
+.tour b{display:block;color:var(--ink);font-size:17px}
+.fine{margin-top:28px;font-size:14px;color:var(--soft)}
+
+.caught{background:#4a3170}
+.caught ul{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 0}
+.caught li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6px 40px;padding-block:18px;border-top:1px solid rgba(255,255,255,.25)}
+.caught li b{font-size:18px}
+.caught li span{color:#E6DCF2}
+
+.prob{display:grid;gap:clamp(36px,5vw,60px);margin-top:clamp(28px,4vw,48px)}
+.prob>div{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.5fr);gap:12px clamp(16px,3vw,40px);align-items:start}
+.prob svg{width:60px}
+.prob .stack{gap:12px;color:var(--soft)}
+code{font-size:.92em;color:var(--cream);overflow-wrap:anywhere}
+
+.access{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0}figcaption{margin-top:14px;text-align:center;font-weight:600;font-size:15px}
+.plain{margin:0;padding-left:20px;display:grid;gap:10px;max-width:60ch}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.two ul{color:var(--soft)}
+footer{background:#120E19;font-size:15px;color:var(--soft)}
+footer.band{padding-block:32px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}
+@media(max-width:820px){
+ .hero .in,.access,.two{grid-template-columns:minmax(0,1fr)}
+ .hero .stack{padding-bottom:0}
+ .scene{height:420px}.scene img{width:min(62%,270px)}
+ .tour{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .grid,.caught li{grid-template-columns:minmax(0,1fr)}
+ .prob>div{grid-template-columns:44px minmax(0,1fr)}.prob svg{width:44px}.prob .stack{grid-column:1/-1}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="stone" viewBox="0 0 60 80"><polygon points="30,2 54,22 50,66 30,78 10,66 6,22" fill="currentColor"/><polygon points="30,2 54,22 30,30 6,22" fill="#fff" opacity=".34"/><polygon points="6,22 30,30 30,78 10,66" fill="#000" opacity=".12"/><polygon points="30,30 54,22 50,66 30,78" fill="#000" opacity=".3"/></symbol></svg>
+
+<main>
+<header class="band hero"><div class="in">
+  <div class="stack">
+    <h1>Seil, a wellbeing app that never keeps score</h1>
+    <p class="lead">Choose up to three crystals, each standing for a part of life. Do one small thing. Miss a week, and nothing is waiting to tell you off.</p>
+    <p>A web app that installs like a phone app, works offline and keeps everything on your device. It’s said “sail”.</p>
+    <div class="go"><a href="https://seil.expo.app">Open Seil</a><a href="https://github.com/chantelletodd/SEIL">See the code</a></div>
+  </div>
+  <div class="scene">
+    <svg viewBox="0 0 60 80" style="color:#9B72CF;width:62%;left:-14%;bottom:-16%;rotate:-14deg" aria-hidden="true"><use href="#stone"/></svg>
+    <svg viewBox="0 0 60 80" style="color:#E59BB0;width:46%;right:-10%;bottom:-8%;rotate:13deg" aria-hidden="true"><use href="#stone"/></svg>
+    <svg viewBox="0 0 60 80" style="color:#D96B3B;width:25%;right:-1%;top:8%;rotate:20deg" aria-hidden="true"><use href="#stone"/></svg>
+    <img class="shot" src="altar.jpg" width="780" height="1688" alt="Seil’s main screen, called Your altar. Carnelian, Amethyst and Rose Quartz glow in a ring, with four more crystals on a shelf below.">
+  </div>
+</div></header>
+
+<section class="band caught"><div class="in two">
+  <h2>Most mindfulness apps feel dull and clinical. I wanted something fun and tangible.</h2>
+  <div class="stack">
+    <p>That was the idea behind Seil. Instead of charts and scores, each part of life is a crystal you can choose, tap and watch light up. The amethyst even smiles back.</p>
+    <p>Before any code, I did market research, created user personas and designed the experience. That work shaped what Seil does, how it looks and what it leaves out.</p>
+  </div>
+</div></section>
+
+<section class="band pearl"><div class="in">
+  <h2>What I decided, and why</h2>
+  <div class="grid">
+    <div><h3>No streaks or scores</h3><p>A streak turns one missed day into a loss. In Seil, crystals gain light as you use them and never fade because you were away. The app doesn’t show the number behind the light.</p></div>
+    <div><h3>One thing at a time</h3><p>One habit or goal fills the screen, with “Show me something else” beneath it. There are at most three focus crystals and three open goals, so nothing piles up.</p></div>
+    <div><h3>A web app first</h3><p>I didn’t want to pay for a developer account for a first version. A web app opens from a link, and native apps could still follow from the same code.</p></div>
+    <div><h3>Your words stay with you</h3><p>There are no accounts and no tracking, and journal entries stay on the device. The cost is real: I can’t recover lost data, so people can save their own copy.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>From a crystal to one small thing</h2>
+  <ul class="tour">
+    <li><img class="shot" src="crystal.jpg" width="780" height="1688" loading="lazy" alt="The Amethyst screen asks what is taking up space in your mind, with quick words to tap and a text box."><p><b>Reflect</b>Tap a word or write a little. Entries can go behind a passcode.</p></li>
+    <li><img class="shot" src="one-thing.jpg" width="780" height="1688" loading="lazy" alt="One habit on a large card: Make something small, with an I did it button."><p><b>Choose</b>One suggestion, or a habit of your own.</p></li>
+    <li><img class="shot" src="done.jpg" width="780" height="1688" loading="lazy" alt="A confirmation reading Nicely done, with Carry on, See it in progress and Undo."><p><b>Finish</b>A quiet confirmation, and always a way to undo.</p></li>
+    <li><img class="shot" src="progress.jpg" width="780" height="1688" loading="lazy" alt="Progress lists seven areas of life, each with its crystal. Some glow or sparkle."><p><b>Look back</b>Seven areas and their light, with no totals or gaps pointed out.</p></li>
+  </ul>
+  <p class="fine">Screenshots use made-up entries.</p>
+</div></section>
+
+<section class="band caught"><div class="in">
+  <h2>What changed when I used it</h2>
+  <ul>
+    <li><b>“Keep all 7” was confusing</b><span>The button cleared your choices, but its name didn’t say so. It became “Deselect all”.</span></li>
+    <li><b>The passcode pad felt uncertain</b><span>It wasn’t clear which number you had pressed, so each key now reacts visibly to a tap.</span></li>
+    <li><b>The icon sank into its background</b><span>I asked for more contrast: a brighter stone, a darker plum and less glow.</span></li>
+    <li><b>Séil was hard to search for</b><span>I dropped the accent to make the name easier to type and find.</span></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Three problems worth solving</h2>
+  <div class="prob">
+    <div><svg viewBox="0 0 60 80" style="color:#8FD6A8" aria-hidden="true"><use href="#stone"/></svg><h3>Would an iPhone browser really save anything?</h3><div class="stack"><p>Seil uses a SQLite database inside the browser. Its simpler, synchronous calls need security headers that iPhone Safari doesn’t support.</p><p>I used only the asynchronous calls and tested saving on my iPhone in stage two, before building on it. That also showed that Safari and the home screen app keep separate data, so Seil suggests installing before you begin.</p></div></div>
+    <div><svg viewBox="0 0 60 80" style="color:#E5B23C" aria-hidden="true"><use href="#stone"/></svg><h3>Quick taps could lose a save</h3><div class="stack"><p>If someone acted while the database was still opening, the save could be dropped.</p><p>Every save now goes through one function, <code>databaseForSaving()</code>, which waits until the database is ready. Slow starts have their own tests.</p></div></div>
+    <div><svg viewBox="0 0 60 80" style="color:#CFE0EA" aria-hidden="true"><use href="#stone"/></svg><h3>Offline setup kept failing on the live site</h3><div class="stack"><p>The host turned visitors away for requesting too many files at once, and sometimes served old files just after an update.</p><p>I cut the offline download to 64 files, about 4.4&nbsp;MB, and added retries. Each file’s fingerprint is checked, so an outdated one is refused. New versions wait until Seil is closed, so an update can’t wipe a half-written entry.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band pearl"><div class="in access">
+  <div class="stack">
+    <h2>When text grows, the layout changes</h2>
+    <p>At 200% zoom, the ring of crystals became cramped and labels overlapped. Shrinking the text would have defeated the point, so the altar turns into a simple list when space runs out.</p>
+    <ul class="plain">
+      <li>Three text sizes, plus browser zoom</li>
+      <li>Keyboard use throughout, with a clear focus ring</li>
+      <li>Headings and labels for screen readers, including how a crystal looks</li>
+      <li>Support for the phone’s Reduce Motion setting</li>
+    </ul>
+    <p>Automated accessibility scans found no issues on the main screens at every text size, 200% zoom and 320 pixels wide. It hasn’t yet been tested by ear with a screen reader.</p>
+  </div>
+  <div class="pair">
+    <figure><img class="shot" src="altar.jpg" width="780" height="1688" loading="lazy" alt="The altar at Standard text size, with crystals in a ring."><figcaption>Standard</figcaption></figure>
+    <figure><img class="shot" src="altar-larger.jpg" width="780" height="1688" loading="lazy" alt="The altar at Larger text size, with crystals in a list and much bigger names."><figcaption>Larger</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div class="stack">
+    <h2>My role</h2>
+    <p>Seil is my idea and my design. I did the research and personas, set the product rules, decided what to build and what to leave out, and tested releases on my iPhone.</p>
+    <p>I used Claude Code, an AI coding tool, to write the code from my designs. I approved a plan before each stage and sent back what didn’t feel right.</p>
+    <p>It’s written in TypeScript with Expo and React Native for Web, and saves with SQLite. 140 automated tests cover saving, undo, privacy, dates and accessibility.</p>
+  </div>
+  <div class="stack">
+    <h2>Where it is now</h2>
+    <p>Seil is live as an early version. The first commit was on 23 December 2026, and ten of the twelve planned stages are finished.</p>
+    <ul class="plain">
+      <li>Next, a small group will use it for about two weeks and tell me what felt confusing or like pressure.</li>
+      <li>It has run on my iPhone and in desktop browsers, but not yet on an Android phone.</li>
+      <li>The passcode hides entries from someone holding your phone. It isn’t encryption, and the app says it isn’t strong security.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><span>Updated 30 December 2026</span><a href="https://seil.expo.app">seil.expo.app</a><a href="https://github.com/chantelletodd/SEIL">github.com/chantelletodd/SEIL</a></div></footer>
